@@ -30,13 +30,10 @@ of $G$, and $M$ is the set of vertices $v$ attaining minimum local independence 
 
 1. `conjecture399c` states the negation of the exact statement from
    `FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean` (commit `85d07e565cad` of
-   `google-deepmind/formal-conjectures`): Conjecture 399c is **false** (refuted at minimum order
-   $n = 11$ by an edge-minimal 31-edge connected graph $G_{11}$ with $\gamma_2 = 5$,
-   $\mathrm{WP}(\overline{G}) = 4$, and $|M| = 1$, where $5 > 14/3$).
-2. `repaired_conjecture399c` states the sharp Pareto-optimal repaired inequality: for every
-   nonempty finite simple graph $G$,
-   $$\gamma_2(G) \le \mathrm{WP}(\overline{G}) + |M|,$$
-   which is tight ($5 = 4 + 1$) on $G_{11}$.
+   `google-deepmind/formal-conjectures`): Conjecture 399c is **false**.
+2. `repaired_conjecture399c` states the repaired inequality: for every nonempty finite simple
+   graph $G$,
+   $$\gamma_2(G) \le \mathrm{WP}(\overline{G}) + |M|.$$
 
 The definitions `IsKDominating`, `kDominationNumber`, `degreeSequence`, and `indepNeighborsCard`
 are copied verbatim from `google-deepmind/formal-conjectures` (`Domination.lean`, `Degrees.lean`,
@@ -93,9 +90,8 @@ theorem conjecture399c :
   sorry
 
 /--
-Sharp repaired WOWII Conjecture 399c: for every nonempty finite simple graph $G$,
-$$\gamma_2(G) \le \mathrm{WP}(\overline{G}) + |M|,$$
-replacing $(2/3, 2)$ by the Pareto-optimal coefficients $(1, 1)$.
+Repaired WOWII Conjecture 399c: for every nonempty finite simple graph $G$,
+$$\gamma_2(G) \le \mathrm{WP}(\overline{G}) + |M|.$$
 -/
 theorem repaired_conjecture399c (α : Type) [Fintype α] [DecidableEq α] [Nonempty α]
     (G : SimpleGraph α) [DecidableRel G.Adj] :

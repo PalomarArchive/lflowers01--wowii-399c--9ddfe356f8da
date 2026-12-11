@@ -24,9 +24,11 @@ public import Mathlib
 This module proves both obligations stated in `Challenge.lean`:
 
 1. `WrittenOnTheWallII.GraphConjecture399c.conjecture399c`: Conjecture 399c of E. DeLaViña's
-   *Written on the Wall II* (conjectures of Graffiti.pc) is **false**, refuted at minimum order
-   $n = 11$ by the edge-minimal 31-edge connected graph `G11` with $\gamma_2(G_{11}) = 5$,
-   $\mathrm{WP}(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$ (since $5 > 14/3 = \frac{2}{3}(4) + 2(1)$).
+   *Written on the Wall II* (conjectures of Graffiti.pc) is **false**, refuted by the 11-vertex,
+   31-edge connected graph `G11` (`graph6`: `JoZfnjtrwC?`) with $\gamma_2(G_{11}) = 5$,
+   $\mathrm{WP}(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$ (since $5 > 14/3 = \frac{2}{3}(4) + 2(1)$;
+   these invariant evaluations in `Solution.lean` also verify equality $5 = 4 + 1$ in the
+   repaired bound on `G11`).
 2. `WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c`: For every nonempty finite
    simple graph $G$,
    $$\gamma_2(G) \le \mathrm{WP}(\overline{G}) + |M(G)|,$$
@@ -378,7 +380,7 @@ instance (n : ℕ) (E : List (ℕ × ℕ)) : DecidableRel (ofEdges n E).Adj :=
   fun i j => decidable_of_iff (i ≠ j ∧ ((i.val, j.val) ∈ E ∨ (j.val, i.val) ∈ E))
     (SimpleGraph.fromRel_adj (fun a b : Fin n => (a.val, b.val) ∈ E) i j).symm
 
-/-- The 31 edges of the minimum-order 11-vertex counterexample `G11` to Conjecture 399c. -/
+/-- The 31 edges of the 11-vertex connected counterexample `G11` (`JoZfnjtrwC?`) to Conjecture 399c. -/
 def g11Edges : List (ℕ × ℕ) :=
   [ (0, 1), (0, 2), (0, 5), (0, 6), (0, 7), (0, 8), (0, 9),
     (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9),
@@ -571,7 +573,7 @@ theorem conjecture399c :
   norm_num at hle2
 
 /--
-Sharp repaired WOWII Conjecture 399c: for every nonempty finite simple graph $G$,
+Repaired WOWII Conjecture 399c: for every nonempty finite simple graph $G$,
 $$\gamma_2(G) \le \mathrm{WP}(\overline{G}) + |M(G)|.$$
 -/
 theorem repaired_conjecture399c (α : Type) [Fintype α] [DecidableEq α] [Nonempty α]
