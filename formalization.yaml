@@ -33,9 +33,10 @@ sources:
   - title: "A Counterexample and Sharp Repaired Bound for Conjecture 399c of Written on the Wall II"
     authors:
       - "Lucas Daniel Flowers"
-    type: "original-proof"
-    location: "paper/wowii-399c-disproof.pdf (LaTeX source paper/wowii-399c-disproof.tex) and Solution.lean"
-    relationship: "other"
+    id: "https://github.com/lflowers01/wowii-399c/blob/main/paper/wowii-399c-disproof.pdf"
+    type: "paper"
+    location: "Theorems 2.1 and 4.1 (paper/wowii-399c-disproof.pdf)"
+    relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
       Companion research note and first Lean 4 formalization (11 December 2026), produced
