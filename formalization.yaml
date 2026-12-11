@@ -34,7 +34,7 @@ sources:
     authors:
       - "Lucas Daniel Flowers"
     type: "original-proof"
-    location: "paper/wowii-399c-disproof.md and Solution.lean"
+    location: "paper/wowii-399c-disproof.pdf (LaTeX source paper/wowii-399c-disproof.tex) and Solution.lean"
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it as below."
+title: "A Counterexample and Sharp Repaired Bound for Conjecture 399c of Written on the Wall II"
+type: software
+authors:
+  - family-names: "Flowers"
+    given-names: "Lucas Daniel"
+    affiliation: "Purdue University"
+    email: "lucasdflowers@gmail.com"
+repository-code: "https://github.com/lflowers01/wowii-399c"
+license: "Apache-2.0"
+date-released: "2026-12-11"
+keywords:
+  - "graph theory"
+  - "2-domination"
+  - "Welsh-Powell"
+  - "Written on the Wall II"
+  - "Graffiti.pc"
+  - "Lean 4"
+  - "Mathlib"
