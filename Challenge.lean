@@ -1,4 +1,5 @@
 /-
+Copyright 2025 The Formal Conjectures Authors.
 Copyright 2026 The Formal Conjectures Authors.
 Copyright 2026 Lucas Daniel Flowers
 
@@ -28,16 +29,18 @@ where $\gamma_2(G)$ is the 2-domination number, $\mathrm{WP}(\overline{G})$ is t
 $1 \le k \le n$ with $k + d_k \le n$ for the nondecreasing degree sequence $d_1 \le \dots \le d_n$
 of $G$, and $M$ is the set of vertices $v$ attaining minimum local independence $\alpha(G[N(v)])$.
 
-1. `conjecture399c` states the negation of the exact statement from
+1. `conjecture399c` states the negation (at `Type 0`, i.e. `α : Type`) of
+   `WrittenOnTheWallII.GraphConjecture399c.conjecture399c` from
    `FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean` (commit `85d07e565cad` of
-   `google-deepmind/formal-conjectures`): Conjecture 399c is **false**.
-2. `repaired_conjecture399c` states the repaired inequality: for every nonempty finite simple
-   graph $G$,
+   `google-deepmind/formal-conjectures`, where `α : Type*` is universe-polymorphic): Conjecture 399c
+   is **false**.
+2. `repaired_conjecture399c` states the repaired inequality at `α : Type`: for every nonempty
+   finite simple graph $G$,
    $$\gamma_2(G) \le \mathrm{WP}(\overline{G}) + |M|.$$
 
 The definitions `IsKDominating`, `kDominationNumber`, `degreeSequence`, and `indepNeighborsCard`
 are copied verbatim from `google-deepmind/formal-conjectures` (`Domination.lean`, `Degrees.lean`,
-and `IndependentSet.lean` at commit `85d07e565cad`). The `sorry` placeholders mark the Challenge
+and `Independence.lean` at commit `85d07e565cad`). The `sorry` placeholders mark the Challenge
 obligations to be proved by `Solution.lean`.
 -/
 
@@ -63,7 +66,7 @@ noncomputable def degreeSequence (G : SimpleGraph α) [DecidableRel G.Adj] : Lis
   (Finset.univ.val.map fun v : α => G.degree v).sort (· ≤ ·)
 
 /-- Independence number of the neighbourhood of `v`
-(verbatim from `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/IndependentSet.lean`). -/
+(verbatim from `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Independence.lean`). -/
 noncomputable def indepNeighborsCard (G : SimpleGraph α) (v : α) : ℕ :=
   (G.induce (G.neighborSet v)).indepNum
 
@@ -77,7 +80,9 @@ open SimpleGraph
 WOWII Conjecture 399c is false: it is not the case that every simple connected graph $G$ on
 $n > 2$ vertices satisfies $\gamma_2(G) \le \frac{2}{3} \mathrm{WP}(\overline{G}) + 2|M|$.
 
-This is the exact negation of `WrittenOnTheWallII.GraphConjecture399c.conjecture399c` from
+This states the negation (specialized to `α : Type`; lifting the `Fin 11 : Type` witness via
+`ULift` informally refutes the universe-polymorphic `α : Type*` declaration) of
+`WrittenOnTheWallII.GraphConjecture399c.conjecture399c` from
 `google-deepmind/formal-conjectures` (`85d07e565cad`).
 -/
 theorem conjecture399c :

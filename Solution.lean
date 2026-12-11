@@ -1,4 +1,5 @@
 /-
+Copyright 2025 The Formal Conjectures Authors.
 Copyright 2026 The Formal Conjectures Authors.
 Copyright 2026 Lucas Daniel Flowers
 
@@ -25,7 +26,7 @@ This module proves both obligations stated in `Challenge.lean`:
 
 1. `WrittenOnTheWallII.GraphConjecture399c.conjecture399c`: Conjecture 399c of E. DeLaViña's
    *Written on the Wall II* (conjectures of Graffiti.pc) is **false**, refuted by the 11-vertex,
-   31-edge connected graph `G11` (`graph6`: `JoZfnjtrwC?`) with $\gamma_2(G_{11}) = 5$,
+   31-edge connected graph `G11` (`graph6` for the `0..10` labeling: `JoZfnjtrwC?`) with $\gamma_2(G_{11}) = 5$,
    $\mathrm{WP}(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$ (since $5 > 14/3 = \frac{2}{3}(4) + 2(1)$;
    these invariant evaluations in `Solution.lean` also verify equality $5 = 4 + 1$ in the
    repaired bound on `G11`).
@@ -61,7 +62,7 @@ noncomputable def degreeSequence (G : SimpleGraph α) [DecidableRel G.Adj] : Lis
   (Finset.univ.val.map fun v : α => G.degree v).sort (· ≤ ·)
 
 /-- Independence number of the neighbourhood of `v`
-(verbatim from `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/IndependentSet.lean`). -/
+(verbatim from `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Independence.lean`). -/
 noncomputable def indepNeighborsCard (G : SimpleGraph α) (v : α) : ℕ :=
   (G.induce (G.neighborSet v)).indepNum
 
@@ -79,6 +80,10 @@ section GeneralBounds
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- Upper bound on `kDominationNumber` from a `k`-dominating set
+(restating `SimpleGraph.kDominationNumber_le_of_isKDominating` from
+`FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean` at `85d07e565cad`, in
+`namespace Palomar399c` with section instances `[Fintype V] [DecidableEq V]` retained). -/
 theorem kDominationNumber_le_of_isKDominating (G : SimpleGraph V) [DecidableRel G.Adj]
     {k : ℕ} {D : Finset V} (hD : G.IsKDominating k D) :
     G.kDominationNumber k ≤ D.card :=
@@ -92,6 +97,10 @@ theorem le_kDominationNumber_of_forall (G : SimpleGraph V) [DecidableRel G.Adj]
   obtain ⟨D, hD, hc⟩ := Nat.sInf_mem hne
   exact (h D hD).trans_eq hc
 
+/-- The full vertex set `Finset.univ` is `k`-dominating, bounding `kDominationNumber` by `|V|`
+(restating `SimpleGraph.kDominationNumber_le_card` from
+`FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean` at `85d07e565cad`, in
+`namespace Palomar399c` with section instance `[DecidableEq V]` retained). -/
 theorem kDominationNumber_le_card (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) :
     G.kDominationNumber k ≤ Fintype.card V := by
   simpa using kDominationNumber_le_of_isKDominating G
@@ -246,7 +255,10 @@ theorem card_sub_le_card_sdiff (A B : Finset V) : A.card - B.card ≤ (A \ B).ca
   have h2 : ((A \ B) ∪ B).card ≤ (A \ B).card + B.card := Finset.card_union_le (A \ B) B
   omega
 
-/-- Universal Welsh–Powell 2-domination theorem: $\gamma_2(G) \le \mathrm{WP}(\overline{G}) + 1$. -/
+/-- Helper bound `G.kDominationNumber 2 ≤ wpValue G + 1` for any finite `V` (proved without a
+`Nonempty V` hypothesis; when `V` is nonempty, `wpValue G` equals $\mathrm{WP}(\overline{G})$,
+giving $\gamma_2(G) \le \mathrm{WP}(\overline{G}) + 1$, cf. DeLaViña and Pepper 2012, Corollary 2.2,
+whereas `[Nonempty α]` enters `repaired_conjecture399c` via `1 ≤ M.card`). -/
 theorem twoDomination_le_wp_add_one (G : SimpleGraph V) [DecidableRel G.Adj] :
     G.kDominationNumber 2 ≤ wpValue G + 1 := by
   set n := Fintype.card V
@@ -316,13 +328,14 @@ theorem exists_min_on_finset (f : V → ℕ) :
         · omega
         · exact hvmin w hws
 
-/-- Computable neighbourhood independence number for finite checks. -/
+/-- Predicate stating that `S` is pairwise non-adjacent (independent) in `G`. -/
 def IsIndep (G : SimpleGraph V) (S : Finset V) : Prop :=
   ∀ u ∈ S, ∀ v ∈ S, ¬ G.Adj u v
 
 instance (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : Decidable (IsIndep G S) := by
   unfold IsIndep; infer_instance
 
+/-- Computable open-neighbourhood independence number for finite checks. -/
 def localIndep (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℕ :=
   ((G.neighborFinset v).powerset.filter (IsIndep G)).sup Finset.card
 

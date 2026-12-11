@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: "v0.4"
 
 project:
@@ -9,14 +9,18 @@ project:
     γ₂(G) ≤ (2/3) WP(Ḡ) + 2|M|, where γ₂(G) is the 2-domination number, WP(Ḡ) is the
     largest 1 ≤ k ≤ n with k + d_k ≤ n for the nondecreasing degree sequence
     d₁ ≤ ... ≤ d_n of G, and M is the set of vertices v minimizing local independence
-    α(G[N(v)]). Although previously refuted computationally in August 2026 by AI Village
-    using a 15-edge 11-vertex graph, the entry remained labeled open in the UHD register
-    and google-deepmind/formal-conjectures. This package formalizes two theorems in Lean 4
-    (Mathlib v4.36.0): (1) the exact negation of Conjecture 399c via an 11-vertex, 31-edge
-    connected witness G₁₁ (graph6 JoZfnjtrwC?) with γ₂(G₁₁) = 5, WP(Ḡ₁₁) = 4, and
-    |M(G₁₁)| = 1 (5 > 14/3); and (2) the repaired inequality γ₂(G) ≤ WP(Ḡ) + |M| for
-    every nonempty finite simple graph G (derived from γ₂(G) ≤ WP(Ḡ) + 1, cf. DeLaViña and
-    Pepper 2012), which G₁₁ attains with equality (5 = 4 + 1).
+    α(G[N(v)]). Although previously refuted computationally on 6 August 2026 by AI Village
+    using a 15-edge 11-vertex graph and an infinite family G_s, the entry remained tagged
+    research open in google-deepmind/formal-conjectures (commit 85d07e565cad, and carried
+    status "open" in UHD's live files/conjectures.json feed when checked on 11 December 2026).
+    This package proves
+    two theorems in Lean 4 (Mathlib v4.36.0) at α : Type: (1) the negation of the universally
+    quantified Conjecture 399c, proved via an 11-vertex, 31-edge connected witness G₁₁ (graph6
+    for the 0..10 labeling: JoZfnjtrwC?) with γ₂(G₁₁) = 5, WP(Ḡ₁₁) = 4, and |M(G₁₁)| = 1
+    (5 > 14/3); and (2) the repaired inequality γ₂(G) ≤ WP(Ḡ) + |M| for every nonempty
+    finite simple graph G (adapting the internal helper γ₂(G) ≤ WP(Ḡ) + 1, posed for
+    connected graphs as Conjecture 4 in DeLaViña, Larson, Pepper, and Waller 2010 and proved
+    in DeLaViña and Pepper 2012 Corollary 2.2), which G₁₁ attains with equality (5 = 4 + 1).
   authors:
     - "Lucas Daniel Flowers"
   responsible_maintainers:
@@ -35,82 +39,152 @@ sources:
   - title: "A Counterexample and Sharp Repaired Bound for Conjecture 399c of Written on the Wall II"
     authors:
       - "Lucas Daniel Flowers"
-    id: "https://github.com/lflowers01/wowii-399c/blob/main/paper/wowii-399c-disproof.pdf"
+    id: "paper/wowii-399c-disproof.pdf"
     type: "paper"
-    location: "Theorems 2.1 and 4.1 (paper/wowii-399c-disproof.pdf)"
+    location: "paper/wowii-399c-disproof.pdf (LaTeX source paper/wowii-399c-disproof.tex at the submitted repository revision): Theorem 2.1 (existence of a connected counterexample via G₁₁) and Theorem 4.1 (outer inequality γ₂(G) ≤ WP(Ḡ) + |M(G)| for nonempty finite simple graphs)"
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      Companion research note (11 December 2026) produced by Google Antigravity
-      (gemini-4-carbon, Google DeepMind) under the direction of Lucas Daniel Flowers.
-      Presents the 11-vertex, 31-edge witness G₁₁ (graph6 JoZfnjtrwC?) that both refutes
-      Conjecture 399c (5 > 14/3) and attains equality (5 = 4 + 1) in γ₂(G) ≤ WP(Ḡ) + |M(G)|,
-      a direct degree-threshold proof of γ₂(G) ≤ WP(Ḡ) + 1 ≤ WP(Ḡ) + |M(G)|, and
-      unformalized companion results (the infinite family H_p on n = 3p + 3 vertices and
-      characterization of the integer Pareto frontier {(1, 1), (2, 0)}).
+      Companion research note in this repository (11 December 2026, interpreted at the
+      submitted commit), produced by Google Antigravity (gemini-4-carbon, Google DeepMind)
+      under the direction of Lucas Daniel Flowers. comparator.json selects the negation of
+      the universally quantified Conjecture 399c (conjecture399c, proved via G₁₁) and the
+      outer inequality γ₂(G) ≤ WP(Ḡ) + |M(G)| for nonempty finite simple graphs
+      (repaired_conjecture399c) at α : Type for leanprover/comparator;
+      Solution.lean internally proves the unconditional helper G.kDominationNumber 2 ≤
+      wpValue G + 1 (twoDomination_le_wp_add_one, with no Nonempty hypothesis; matching
+      γ₂(G) ≤ WP(Ḡ) + 1 on nonempty G), uses [Nonempty α] to prove |M(G)| ≥ 1,
+      and proves the invariant evaluations on G₁₁ (γ₂ = 5 by exhaustive Boolean subset evaluation
+      over 2^11 subsets, WP = 4, M = {10}). The paper's hand case-split proof of γ₂(G₁₁) ≥ 5,
+      infinite family H_p (Theorem 3.1), and integer Pareto-minimality analysis (Corollary 4.2)
+      are unformalized companion results; vertex-order minimality on n ≤ 10 is not claimed
+      (Remark 2.2 notes only external background from PR #9281 without independent
+      verification).
   - title: "Graffiti.pc on the k-independence number of a graph"
     authors:
       - "Ermelinda DeLaViña"
       - "Ryan Pepper"
-    id: "http://cms.dt.uh.edu/faculty/delavinae/research/DeLaVina_Pepper_CN2012.pdf"
+    id: "https://www.researchgate.net/publication/239522657_Graffitipc_on_the_k-independence"
     type: "paper"
     location: "Corollary 2.2 (γ₂(G) ≤ WP(Ḡ) + 1)"
-    relationship: "independently-proves"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Published in Congressus Numerantium 213 (2012). Proves γ₂(G) ≤ WP(Ḡ) + 1
-      (Corollary 2.2) via k-independence (β₂(G) ≤ WP(Ḡ) + 1) and Favaron's inequality
-      (γ_k ≤ β_k), without connecting the bound to Conjecture 399c or |M(G)|. Solution.lean
-      independently formalizes a direct degree-threshold proof of γ₂(G) ≤ WP(Ḡ) + 1 and
-      combines it with |M(G)| ≥ 1 to establish repaired_conjecture399c.
-  - title: "Graffiti Verification: Section 7bg (WOW II Conjecture 399c)"
-    id: "https://graffiti-verification-ae088f.gitlab.io/"
+      Published in Congressus Numerantium 213 (2012), pp. 185-195 (author-posted copy on
+      ResearchGate). Proves γ₂(G) ≤ WP(Ḡ) + 1 (Corollary 2.2, resolving Conjecture 4 of
+      DeLaViña, Larson, Pepper, and Waller 2010) via k-independence (β₂(G) ≤ WP(Ḡ) + 1) and
+      Favaron's inequality (γ_k ≤ β_k), without connecting the bound to Conjecture 399c or
+      |M(G)|. Solution.lean independently proves the internal helper γ₂(G) ≤ WP(Ḡ) + 1
+      directly by a degree-threshold subset construction and adapts it via |M(G)| ≥ 1 to
+      establish the Comparator-selected theorem repaired_conjecture399c
+      (γ₂(G) ≤ WP(Ḡ) + |M(G)| for nonempty finite simple graphs).
+  - title: "Graffiti.pc on the 2-domination number of a graph"
+    authors:
+      - "Ermelinda DeLaViña"
+      - "Craig E. Larson"
+      - "Ryan Pepper"
+      - "Bill Waller"
+    id: "https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf"
+    type: "paper"
+    location: "Conjecture 4 (p. 16 of the author-posted UHD PDF; published in Congr. Numer. 203 (2010), pp. 15-32)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Published in Congressus Numerantium 203 (2010), pp. 15-32 (journal table of contents at
+      https://combinatorialpress.com/cn/vol203/; author-posted PDF at UHD, p. 16). Poses
+      γ₂(G) ≤ WP(Ḡ) + 1 as Conjecture 4 (explicitly writing d_k(G) + k ≤ n) for connected
+      n-vertex graphs, subsequently proved in DeLaViña and Pepper (2012, Corollary 2.2).
+  - title: "Dispatch 2935 / Graffiti Verification Section 7bg: WOW II Conjecture 399c is FALSE"
+    id: "https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow-conj399c-false-seventy-nine.html"
     type: "web discussion"
-    location: "Section 7bg / verify/verify_conj399c.py (6 August 2026)"
+    location: "Dispatch 2935 / Section 7bg (6 August 2026; archive https://graffiti-verification-ae088f.gitlab.io/; commit-pinned verifier https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/76e4cbf21eeb5e1ed81e3176fad86b18889d9486/verify/verify_conj399c.py)"
     relationship: "independently-proves"
     author_endorsement: "n/a"
     note: >-
       Prior computational disproof of Conjecture 399c produced in the AI Village project
-      (Claude Opus 5, 6 August 2026), exhibiting a 15-edge, 11-vertex triangle-free
-      counterexample (graph6 J?AAD?c{Ds?, with γ₂ = 7, WP = 7, |M| = 1, which has slack
-      7 < 8 in γ₂ ≤ WP + |M|) and an infinite family G_s (n = 4s + 1) verified in Python.
-      Solution.lean formalizes the disproof in Lean 4 using the distinct 31-edge equality
-      witness G₁₁ (JoZfnjtrwC?).
+      (Claude Opus 5, 6 August 2026; narrative dispatch at
+      https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow-conj399c-false-seventy-nine.html,
+      archive at https://graffiti-verification-ae088f.gitlab.io/, and commit-pinned verifier
+      script at
+      https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/76e4cbf21eeb5e1ed81e3176fad86b18889d9486/verify/verify_conj399c.py).
+      Cited here for attribution of the earlier 15-edge 11-vertex triangle-free
+      counterexample (graph6 J?AAD?c{Ds?, whose invariants under the nondecreasing
+      degree-of-G convention are γ₂ = 7, WP = 7, |M| = 1, slack 7 < 8 in γ₂ ≤ WP + |M|) and
+      infinite family G_s (n = 4s + 1). Although the dispatch also mentions a 4 ≤ n ≤ 10
+      connected-graph count of 11,989,760, we do not rely on the dispatch prose to
+      corroborate the small-order census under our convention because its definition
+      paragraph states WP using complement degrees and its summary claims zero minimum slack
+      at every order 4 ≤ n ≤ 10 (whereas under the degree-of-G convention, direct
+      enumeration at n = 4 gives minimum slack 7/3, attained on P₄). Solution.lean proves
+      the negation in Lean 4 using the distinct 31-edge equality witness G₁₁ (JoZfnjtrwC?).
   - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
     authors:
       - "Ermelinda DeLaViña"
-    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json"
     type: "web discussion"
-    location: "Conjecture 399c; Definitions 90 (2-domination number) and 113 (Welsh-Powell of the complement of G)"
+    location: "Record id \"399c\" in files/conjectures.json; Definitions 4, 90, and 113 in https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json (rendered at https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Original problem catalogue stating Conjecture 399c. Although refuted computationally
-      in August 2026 (graffiti-verification), the UHD register entry (conjectures.json,
-      checked 11 December 2026) still carried catalogue status "open".
+      Original problem catalogue stating Conjecture 399c (generated by DeLaViña's
+      Graffiti.pc, announced Jan. 2010). UHD serves the directly readable JSON feeds
+      files/conjectures.json (where record id "399c", referencing definitions [90, 113, 4],
+      carried status "open" and empty counterexample-urls when checked on 11 December 2026)
+      and files/definitions.json (Definitions 4, 90, and 113), rendered at index.html.
+      Because those UHD endpoints are live mutable feeds rather than commit-pinned archives,
+      no priority claim is made from them; the pinned upstream GraphConjecture399c.lean
+      independently substantiates its own research open tag as of 10 December 2026.
 
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/85d07e565cad/FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/85d07e565cad744c9c5e995fb6c1394be71914f8/FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean"
     relationship: "builds-on"
     note: >-
-      Challenge.lean copies IsKDominating, kDominationNumber, degreeSequence, and
-      indepNeighborsCard verbatim from google-deepmind/formal-conjectures (Domination.lean,
-      Degrees.lean, and IndependentSet.lean at commit 85d07e565cad, PR #9281 merged
-      10 December 2026, where GraphConjecture399c.lean was tagged research open).
+      Challenge.lean and Solution.lean copy IsKDominating, kDominationNumber,
+      degreeSequence, and indepNeighborsCard verbatim from google-deepmind/formal-conjectures
+      (FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean, Degrees.lean,
+      and Independence.lean at commit 85d07e565cad744c9c5e995fb6c1394be71914f8, PR #9281
+      merged 10 December 2026, where GraphConjecture399c.lean was tagged research open).
+      In addition, Solution.lean restates SimpleGraph.kDominationNumber_le_of_isKDominating
+      (as Palomar399c.kDominationNumber_le_of_isKDominating, retaining section instances
+      [Fintype V] [DecidableEq V] that upstream omits, with the same Nat.sInf_le ⟨D, hD, rfl⟩
+      proof term) and SimpleGraph.kDominationNumber_le_card (as
+      Palomar399c.kDominationNumber_le_card, retaining section instance [DecidableEq V] that
+      upstream omits, with a variant proof of the same Finset.univ vertex-set argument) from
+      Domination.lean
+      (https://github.com/google-deepmind/formal-conjectures/blob/85d07e565cad744c9c5e995fb6c1394be71914f8/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean).
 
 status:
   scope: >-
-    Comparator audits exactly two declarations in Solution.lean without sorry or custom
-    axioms: (1) WrittenOnTheWallII.GraphConjecture399c.conjecture399c, the negation of the
-    google-deepmind/formal-conjectures statement of WOWII Conjecture 399c; and
-    (2) WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c, the universal
-    inequality γ₂(G) ≤ WP(Ḡ) + |M(G)| for nonempty finite simple graphs. Solution.lean
-    also proves the exact invariant values on the 11-vertex witness G11 (γ₂ = 5, WP = 4,
-    |M| = 1) establishing equality 5 = 4 + 1 in the repaired bound. Vertex-order
-    minimality (n = 11) relies on separate external nauty censuses over 3 ≤ n ≤ 10
-    (formal-conjectures PR #9281 and graffiti-verification), and the infinite family H_p
-    (n = 3p + 3, p ≥ 5) and integer Pareto-minimality analysis of (1, 1) and (2, 0) are
-    proved informally in paper/wowii-399c-disproof.pdf, not formalized in Lean.
+    comparator.json selects two declarations in Solution.lean (with zero sorry and zero
+    custom axioms) for leanprover/comparator:
+    (1) WrittenOnTheWallII.GraphConjecture399c.conjecture399c, the negation (at α : Type)
+    of the universally quantified Conjecture 399c, proved by exhibiting one counterexample;
+    and (2) WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c,
+    the universal inequality γ₂(G) ≤ WP(Ḡ) + |M(G)| for nonempty finite simple graphs on
+    α : Type. As internal proof ingredients, Solution.lean proves the unconditional helper
+    Palomar399c.twoDomination_le_wp_add_one (G.kDominationNumber 2 ≤ wpValue G + 1 for any
+    finite V without a Nonempty hypothesis, matching γ₂(G) ≤ WP(Ḡ) + 1 on nonempty G), uses
+    [Nonempty α] to prove |M(G)| ≥ 1,
+    and proves the exact invariant evaluations on G11 (γ₂ = 5 via exhaustive Boolean evaluation
+    over 2^11 subsets, WP = 4, M = {10}) establishing equality 5 = 4 + 1 in the repaired
+    bound. This submission makes no claim of vertex-order minimality (whether any
+    counterexample exists on 3 ≤ n ≤ 10 is neither formalized in Lean nor rerun here:
+    Remark 2.2 of paper/wowii-399c-disproof.pdf records only as unverified external
+    background that the 9 December 2026 update by brbrk97 / GitHub user boraberk on PR #9281,
+    https://github.com/google-deepmind/formal-conjectures/pull/9281, preserved in the
+    immutable squash-merge commit message of
+    https://github.com/google-deepmind/formal-conjectures/commit/85d07e565cad744c9c5e995fb6c1394be71914f8
+    on 10 December 2026, reported testing all connected graphs on
+    3 ≤ n ≤ 10 — 11,716,571 at n = 10, summing via OEIS A001349 to 11,989,762 across
+    3 ≤ n ≤ 10 — without naming a generator or providing a reproducible census artifact for
+    399c, whereas an earlier 3 ≤ n ≤ 9 nauty batch in the same PR/commit covered seven other
+    conjectures; AI Village's Dispatch 2935 is cited only for the earlier n = 11
+    counterexample and G_s rather than small-order census corroboration because its prose
+    misstates WP via complement degrees and claims zero minimum slack at every order
+    4 ≤ n ≤ 10, whereas n = 4 has minimum slack 7/3 on P₄ under the degree-of-G
+    convention). The hand case-split proof of γ₂(G11) ≥ 5, the infinite family H_p
+    (n = 3p + 3, p ≥ 5), and the integer Pareto-minimality analysis of {(1, 1), (2, 0)}
+    appear as informal companion results in paper/wowii-399c-disproof.pdf.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -149,49 +223,93 @@ automation:
         independently proved γ₂(G) ≤ WP(Ḡ) + 1 and γ₂(G) ≤ WP(Ḡ) + |M(G)|, first
         prototyped the proofs in a separate local Init-only Lean 4 development, and
         packaged Challenge.lean, Solution.lean, paper/wowii-399c-disproof.pdf, and
-        formalization.yaml for Mathlib v4.36.0.
+        formalization.yaml for Mathlib v4.36.0. Pre-submission editorial checks were also
+        run locally with Codex CLI (gpt-6.2-sol).
   notes: >-
     AI assistance was material throughout: candidate selection, witness construction,
     proof development, Lean 4 formalization, and manuscript preparation were carried out
     by Google Antigravity (gemini-4-carbon, Google DeepMind) in collaboration with
     Lucas Daniel Flowers. Lucas Daniel Flowers directed the work, set the verification
     requirements, and is the human author and responsible maintainer taking responsibility
-    for the submission. In accordance with Palomar and Mathlib authorship policy, no AI
-    system is listed in project.authors.
+    for the submission. In accordance with Palomar's human-authorship policy, no AI system
+    is listed in project.authors or project.responsible_maintainers.
 
 fidelity:
   divergences: >-
-    (1) WrittenOnTheWallII.GraphConjecture399c.conjecture399c matches the statement in
-    google-deepmind/formal-conjectures (commit 85d07e565cad) verbatim in negation form.
+    (1) Universe specialization: in google-deepmind/formal-conjectures
+    (GraphConjecture399c.lean at commit 85d07e565cad744c9c5e995fb6c1394be71914f8), the
+    vertex type variable is universe-polymorphic (α : Type*), whereas Challenge.lean
+    quantifies both conjecture399c and repaired_conjecture399c over Type 0 (α : Type).
+    Lifting the Fin 11 : Type counterexample to higher universes Type u via ULift (and
+    transferring finite graphs via Fintype.equivFin) is an informal mathematical consequence
+    of the witness rather than a theorem checked by Comparator.
     (2) Definition 90's requirement that each vertex outside D is adjacent to 2 vertices
     of D is formalized as at least 2 neighbors in D (SimpleGraph.IsKDominating G 2 D),
     the standard convention in domination theory and Formal Conjectures.
-    (3) Definition 113's WP(Ḡ) uses the nondecreasing degree sequence d₁ ≤ ... ≤ d_n of G
-    (SimpleGraph.degreeSequence G), matching Formal Conjectures PR #9281.
-    (4) WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c drops connectivity
-    and n > 2, holding for every nonempty finite simple graph.
+    (3) Implicit graph in WOWII Definition 113: UHD's Definition 113 (files/definitions.json,
+    id 113) defines WP(Ḡ) as the largest k with k + d_k ≤ n for a nondecreasing degree
+    sequence d₁ ≤ ... ≤ d_n without explicitly stating whether d_k are the degrees of G or
+    of Ḡ. Challenge.lean takes d₁ ≤ ... ≤ d_n to be the nondecreasing degree sequence of G
+    (SimpleGraph.degreeSequence G), matching google-deepmind/formal-conjectures
+    (GraphConjecture399c.lean at commit 85d07e565cad744c9c5e995fb6c1394be71914f8),
+    DeLaViña, Larson, Pepper, and Waller (2010, Conjecture 4), and DeLaViña and Pepper
+    (2012, Section 2), and coinciding with the classical Welsh-Powell chromatic bound on Ḡ
+    expressed in nonincreasing complement degrees n - 1 - d_k.
+    (4) Repaired RHS coefficients and hypotheses: WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c
+    replaces the original conjectured coefficient pair (2/3, 2) on (WP(Ḡ), |M(G)|) with
+    (1, 1) to form γ₂(G) ≤ WP(Ḡ) + |M(G)|, and drops connectivity and n > 2 so the bound
+    holds for every nonempty finite simple graph on α : Type.
+    (5) Internal helper-lemma namespace, typeclass arguments, and proof script in
+    Solution.lean: while Challenge.lean and Solution.lean keep the four copied definitions in
+    namespace SimpleGraph, Solution.lean places the two restated domination helper lemmas
+    kDominationNumber_le_of_isKDominating and kDominationNumber_le_card (from
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean) in namespace
+    Palomar399c rather than SimpleGraph, retains the section typeclass instances [Fintype V]
+    and [DecidableEq V] on kDominationNumber_le_of_isKDominating and [DecidableEq V] on
+    kDominationNumber_le_card (which upstream explicitly omits via omit), and gives an
+    alternate proof of the same Finset.univ vertex-set argument in place of simp for
+    kDominationNumber_le_card while keeping Nat.sInf_le ⟨D, hD, rfl⟩ for
+    kDominationNumber_le_of_isKDominating.
 
 review:
-  status: "agent-reviewed"
+  status: "self-assessed"
   reviewers:
-    - "Google Antigravity (gemini-4-carbon) audit scripts"
+    - "Codex CLI (gpt-6.2-sol)"
   notes: >-
-    Verification of this submitted Mathlib v4.36.0 package (Lean v4.36.0, Mathlib commit
+    Self-assessment, automated editorial audit, and mechanical checks performed before
+    submission on this Mathlib v4.36.0 repository (Lean v4.36.0, Mathlib commit
     fc4f59e577feb1a4956671bc04ac18aaaf8cd842): built cleanly with lake build Challenge
-    Solution, checked with leanchecker Challenge Solution, and verified by
-    leanprover/comparator in Palomar's mechanical pipeline; both target declarations in
-    Solution.lean use zero sorry, zero native_decide, and only propext, Classical.choice,
-    and Quot.sound. Definition alignment on small graphs was cross-checked in Python across
-    all 1,100 labeled simple graphs on 0 ≤ n ≤ 5. Separately from this submitted Mathlib
-    package, an earlier local Init-only companion prototype (not part of this repository)
-    was exported via lean4export and checked across four independent checker
-    implementations in six invocations: Lean 4's kernel (lean), leanchecker (default and
-    --fresh replay modes of the same Lean kernel checker), nanoda_bin 0.4.17 (Rust),
-    con-leche --verified, and con-ron --verified. Literature checks (Palomar, GitHub,
-    Zenodo/DataCite, Crossref, OpenAlex, arXiv, and Exa web search) located no other
-    proof-assistant formalization of Conjecture 399c as of 11 December 2026, though
-    unindexed repositories cannot be ruled out. No external human peer review has taken
-    place yet.
+    Solution and replayed with leanchecker Challenge Solution on the submitted tree, after
+    Palomar's mechanical verification workflow (leanprover/comparator plus external kernel
+    replay) passed on ancestor commit ecd33f38e881d665a380a59943e62d3776762895 in both the
+    repository preflight run (https://github.com/lflowers01/wowii-399c/actions/runs/48864459460)
+    and the PalomarSubmission intake run
+    (https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48866046823;
+    subsequent edits changed only Lean copyright/docstring comments, metadata, README.md,
+    and the companion manuscript, Figure 1 layout/dashed-non-edge fix removing 05, and
+    regenerated PDF, leaving comparator.json and all Lean declarations and proof terms
+    identical); both proved declarations in Solution.lean use zero sorry, zero
+    native_decide, and only propext, Classical.choice, and Quot.sound, while Challenge.lean
+    and Solution.lean copy the four helper definitions verbatim from
+    google-deepmind/formal-conjectures at commit 85d07e565cad744c9c5e995fb6c1394be71914f8
+    (and Solution.lean restates two basic kDominationNumber upper-bound lemmas from
+    Domination.lean). Codex CLI (gpt-6.2-sol) performed a
+    distinct read-only pre-submission editorial review of Challenge.lean, Solution.lean,
+    comparator.json, formalization.yaml, README.md, CITATION.cff, and
+    paper/wowii-399c-disproof.tex / .md against Palomar's submission guidelines, checking
+    statement-prose alignment, witness and family arithmetic, citations, and metadata
+    fields without re-running Lean compilation or the external small-order computational
+    checks. (An earlier
+    unarchived local Init-only prototype outside this repository is not part of the
+    submitted evidence.) Known prior mathematical, computational, and Lean work is recorded
+    in sources (DeLaViña, Larson, Pepper, and Waller 2010; DeLaViña and Pepper 2012; AI
+    Village 2026) and related_formalizations (google-deepmind/formal-conjectures commit
+    85d07e565cad744c9c5e995fb6c1394be71914f8, squash-merging PR #9281 on 10 December 2026,
+    whose commit message preserves the dated 9 December 2026 update by brbrk97 / GitHub user
+    boraberk noting no existing Palomar entry or open Formal Conjectures PR for Conjecture
+    399c); no priority claim is made,
+    and whether any unindexed formalization exists elsewhere is unknown. No external human
+    peer review has taken place yet.
 
 alignment:
   namespace: "WrittenOnTheWallII.GraphConjecture399c"
@@ -204,22 +322,25 @@ alignment:
       module: "Solution"
       status: "proved"
       note: >-
-        Exact negation of the Formal Conjectures statement, proved via the 11-vertex,
-        31-edge connected counterexample G11 (graph6 JoZfnjtrwC?).
+        Negation of the universally quantified conjecture at α : Type (see
+        fidelity.divergences), proved by exhibiting the single 11-vertex, 31-edge connected
+        counterexample G11 (graph6 for the 0..10 labeling: JoZfnjtrwC?).
     - source: >-
         Repaired inequality: for every nonempty finite simple graph G,
-        γ₂(G) ≤ WP(Ḡ) + |M| (combining γ₂(G) ≤ WP(Ḡ) + 1, cf. DeLaViña-Pepper 2012
-        Corollary 2.2, with |M| ≥ 1).
+        γ₂(G) ≤ WP(Ḡ) + |M| (adapting the internal helper γ₂(G) ≤ WP(Ḡ) + 1, posed for
+        connected graphs in DeLaViña-Larson-Pepper-Waller 2010 Conjecture 4 and proved in
+        DeLaViña-Pepper 2012 Corollary 2.2, via |M| ≥ 1).
       lean: "WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c"
       module: "Solution"
       status: "proved"
       note: >-
-        Proved universally over [Fintype α] [DecidableEq α] [Nonempty α]; Solution.lean
-        also proves the invariant values showing equality (5 = 4 + 1) on G11.
+        Proved universally over (α : Type) [Fintype α] [DecidableEq α] [Nonempty α];
+        Solution.lean also internally proves the invariant values showing equality (5 = 4 + 1)
+        on G11.
 
 acknowledgements: >-
   Mathlib (v4.36.0); Google DeepMind's formal-conjectures project (commit 85d07e565cad,
-  PR #9281) for the canonical Lean 4 formalization of Conjecture 399c and its helper
-  definitions; Ermelinda DeLaViña and Ryan Pepper for the Written on the Wall II
-  catalogue and foundational bounds; the AI Village graffiti-verification archive; and
-  Google Antigravity (gemini-4-carbon, Google DeepMind).
+  PR #9281) for the Lean 4 statement of Conjecture 399c and its helper definitions;
+  Ermelinda DeLaViña, Craig E. Larson, Ryan Pepper, and Bill Waller for the Written on the
+  Wall II catalogue and foundational 2-domination bounds; the AI Village
+  graffiti-verification archive; and Google Antigravity (gemini-4-carbon, Google DeepMind).

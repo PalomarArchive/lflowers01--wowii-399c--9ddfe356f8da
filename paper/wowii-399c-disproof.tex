@@ -27,7 +27,7 @@
 \address{Purdue University, West Lafayette, IN 47907, USA}
 \email{lucasdflowers@gmail.com}
 
-\thanks{Autonomous mathematical discovery, Lean~4 formalization, and verification audit performed jointly with \textbf{Google Antigravity} (\texttt{gemini-4-carbon}, Google DeepMind); see Section~\ref{sec:formalization}.}
+\thanks{Autonomous mathematical discovery, Lean~4 formalization, and verification checks performed jointly with \textbf{Google Antigravity} (\texttt{gemini-4-carbon}, Google DeepMind); see Section~\ref{sec:formalization}.}
 
 \subjclass[2020]{Primary 05C69; Secondary 05C07, 05C35, 68V20}
 \keywords{$2$-domination number, Welsh--Powell bound, local independence number, Graffiti.pc, Written on the Wall II, Lean 4}
@@ -40,20 +40,20 @@ Conjecture~399c of DeLaVi\~na's \emph{Written on the Wall~II} (conjectures of \t
 \[
   \gamma_2(G) \le \frac{2}{3}\,\WP(\overline{G}) + 2|M(G)|,
 \]
-where $\gamma_2(G)$ is the $2$-domination number of $G$, $\WP(\overline{G}) = \max\{1 \le k \le n : k + d_k \le n\}$ for the nondecreasing degree sequence $d_1 \le d_2 \le \dots \le d_n$ of $G$, and $M(G)$ is the set of vertices minimizing the open-neighborhood independence number $\alpha(G[N_G(v)])$. Although an external \texttt{nauty} census~\cite{formalconj,aivillage2026} confirms this inequality on all $11{,}716{,}571$ non-isomorphic connected graphs on $3 \le n \le 10$ vertices, Conjecture~399c fails at $n = 11$: following AI Village's August 2026 computational $15$-edge counterexample~\cite{aivillage2026}, we exhibit a $31$-edge connected $11$-vertex graph $G_{11}$ (\texttt{graph6}: \texttt{JoZfnjtrwC?}) with $\gamma_2(G_{11}) = 5$, $\WP(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$ ($5 > 14/3$). We also construct an infinite family of connected graphs $H_p$ on $n = 3p + 3$ vertices ($p \ge 5$) satisfying $\WP(\overline{H_p}) = p + 2$, $|M(H_p)| = 1$, and $\gamma_2(H_p) = p + 2$, showing that the scaled deficit $3\gamma_2(H_p) - (2\,\WP(\overline{H_p}) + 6|M(H_p)|) = p - 4$ grows without bound. Finally, we give a direct proof of the universal repaired inequality
+where $\gamma_2(G)$ is the $2$-domination number of $G$, $\WP(\overline{G}) = \max\{1 \le k \le n : k + d_k \le n\}$ for the nondecreasing degree sequence $d_1 \le d_2 \le \dots \le d_n$ of $G$, and $M(G)$ is the set of vertices minimizing the open-neighborhood independence number $\alpha(G[N_G(v)])$. (For background, the December 9, 2026 update on PR~\#9281, preserved in the squash-merge commit message of \texttt{85d07e565cad}~\cite{formalconjpr}, reported finding no counterexample across orders $3 \le n \le 10$ --- $11{,}716{,}571$ connected graphs at $n = 10$, or $11{,}989{,}762$ across $3 \le n \le 10$ via OEIS~A001349 --- without a reproducible census artifact; we do not claim or re-verify small-order minimality here.) At $n = 11$ Conjecture~399c fails: following AI Village's August 2026 computational $15$-edge counterexample and unbounded family $G_s$~\cite{aivillage2026}, we exhibit a $31$-edge connected $11$-vertex graph $G_{11}$ (\texttt{graph6} for the displayed $0..10$ labeling: \texttt{JoZfnjtrwC?}) with $\gamma_2(G_{11}) = 5$, $\WP(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$ ($5 > 14/3$). We also give an alternative infinite family $H_p$ on $n = 3p + 3$ vertices ($p \ge 5$) satisfying $\WP(\overline{H_p}) = p + 2$, $|M(H_p)| = 1$, and $\gamma_2(H_p) = p + 2$, give a direct proof of the repaired inequality
 \[
   \gamma_2(G) \le \WP(\overline{G}) + 1 \le \WP(\overline{G}) + |M(G)|
 \]
-(cf.\ DeLaVi\~na and Pepper~\cite[Corollary~2.2]{delavinapepper2012}) for every nonempty finite simple graph $G$, which holds with equality on $G_{11}$, and show that $(1, 1)$ and $(2, 0)$ are the two coordinatewise minimal feasible integer coefficient pairs $(c, C) \in \mathbb{Z}^2$ (with $(1, 1)$ unique at the optimal slope $c = 1$). In our Lean~4 package (\texttt{v4.36.0} / Mathlib \texttt{v4.36.0}), \texttt{Solution.lean} machine-checks both the negation of Conjecture~399c and the repaired inequality together with the invariant values on $G_{11}$.
+for every nonempty finite simple graph $G$ (cf.\ DeLaVi\~na, Larson, Pepper, and Waller~\cite[Conjecture~4]{delavinalarson2010} and DeLaVi\~na and Pepper~\cite[Corollary~2.2]{delavinapepper2012}), which holds with equality on $G_{11}$, and show that $(1, 1)$ and $(2, 0)$ are the two coordinatewise minimal feasible integer coefficient pairs $(c, C) \in \mathbb{Z}^2$ (with $C = 1$ the least feasible integer coefficient of $|M(G)|$ at $c = 1$). In our Lean~4 package (\texttt{v4.36.0} / Mathlib \texttt{v4.36.0}), \texttt{comparator.json} selects the negation of the universally quantified Conjecture~399c and the bound $\gamma_2(G) \le \WP(\overline{G}) + |M(G)|$ for nonempty finite simple graphs at \texttt{Type} for \texttt{leanprover/comparator}, while \texttt{Solution.lean} internally proves \texttt{twoDomination\_le\_wp\_add\_one} (\texttt{G.kDominationNumber 2 $\le$ wpValue G + 1}, with no \texttt{Nonempty} hypothesis) and the invariant values on $G_{11}$.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-\emph{Written on the Wall~II} (WOWII), maintained by DeLaVi\~na~\cite{wowii}, catalogues open conjectures in graph theory generated by Fajtlowicz and DeLaVi\~na's automated discovery program \texttt{Graffiti.pc}~\cite{delavina2005}. A cluster of open problems in WOWII (Conjectures~382--402) seeks upper bounds on the $2$-domination number $\gamma_2(G)$ of a connected graph $G$, introduced by Fink and Jacobson~\cite{fink1985}, in terms of degree-sequence invariants and local structure. Conjecture~399c was recently formalized as an open research problem in Google DeepMind's \texttt{formal-conjectures} benchmark~\cite{formalconj}, where a separate exhaustive \texttt{nauty} census confirmed that no counterexample exists among the $11{,}716{,}571$ non-isomorphic connected graphs on $3 \le n \le 10$ vertices.
+\emph{Written on the Wall~II} (WOWII), maintained by DeLaVi\~na~\cite{wowii}, catalogues open conjectures in graph theory generated by DeLaVi\~na's automated discovery program \texttt{Graffiti.pc}~\cite{delavina2005} (inspired by Fajtlowicz's earlier program \texttt{Graffiti}). A cluster of problems in WOWII (Conjectures~382--402) seeks upper bounds on the $2$-domination number $\gamma_2(G)$ of a connected graph $G$, introduced by Fink and Jacobson~\cite{fink1985}, in terms of degree-sequence invariants and local structure. Conjecture~399c was recently added with an \texttt{open} tag to Google DeepMind's \texttt{formal-conjectures} benchmark at commit \texttt{85d07e565cad}~\cite{formalconj}; in the December 9, 2026 update on PR~\#9281 (preserved in the squash-merge commit message of \texttt{85d07e565cad}~\cite{formalconjpr}) adding Conjectures~395a, 399c, 401a, and~402, \texttt{boraberk} reported that Conjecture~399c holds on all connected graphs with $3 \le n \le 10$ ($11{,}716{,}571$ connected graphs at $n = 10$, summing via OEIS~A001349 to $11{,}989{,}762$ across $3 \le n \le 10$) without naming a generator or archiving a reproducible run for that update (we make no independent claim of small-order minimality here; an earlier $3 \le n \le 9$ \texttt{nauty} batch in the same PR/commit covered seven other conjectures).
 
-In prior work, DeLaVi\~na and Pepper~\cite[Corollary~2.2]{delavinapepper2012} established $\gamma_2(G) \le \WP(\overline{G}) + 1$ as a corollary of bounds on the $k$-independence number $\beta_k(G)$ and Favaron's inequality $\gamma_k(G) \le \beta_k(G)$, without connecting that bound to Conjecture~399c; and in August 2026, the AI Village \texttt{graffiti-verification} archive~\cite{aivillage2026} computationally refuted Conjecture~399c via a $15$-edge triangle-free $11$-vertex counterexample (\texttt{J?AAD?c\{Ds?}, with $\gamma_2 = 7$, $\WP = 7$, $|M| = 1$, which has slack $7 < 8$ in the repaired bound), though both the UHD catalogue~\cite{wowii} and \texttt{formal-conjectures}~\cite{formalconj} still listed the entry as open in December 2026. Here we give machine-checked Lean~4 proofs of both the negation of Conjecture~399c and the repaired bound $\gamma_2(G) \le \WP(\overline{G}) + |M(G)|$, built around a $31$-edge $11$-vertex witness $G_{11}$ (\texttt{JoZfnjtrwC?}) that simultaneously refutes Conjecture~399c ($5 > 14/3$) and achieves exact equality ($5 = 4 + 1$) in the repaired bound, together with a direct self-contained proof of Theorem~\ref{thm:repair}.
+In prior work, DeLaVi\~na, Larson, Pepper, and Waller~\cite[Conjecture~4]{delavinalarson2010} posed $\gamma_2(G) \le \WP(\overline{G}) + 1$ for connected graphs, and DeLaVi\~na and Pepper~\cite[Corollary~2.2]{delavinapepper2012} proved $\gamma_2(G) \le \WP(\overline{G}) + 1$ as a corollary of bounds on the $k$-independence number $\beta_k(G)$ and Favaron's inequality $\gamma_k(G) \le \beta_k(G)$, without connecting that bound to Conjecture~399c; and on August 6, 2026, the AI Village \texttt{graffiti-verification} project~\cite{aivillage2026} computationally refuted Conjecture~399c via a $15$-edge triangle-free $11$-vertex counterexample (\texttt{J?AAD?c\{Ds?}, whose invariants under the degree-of-$G$ convention are $\gamma_2 = 7$, $\WP = 7$, $|M| = 1$, slack $7 < 8$ in the repaired bound) and an infinite family $G_s$ on $n = 4s + 1$ vertices ($s \ge 3$; we cite Dispatch~2935 and its commit-pinned verifier \texttt{verify\_conj399c.py} at \texttt{76e4cbf21eeb} for that $n = 11$ witness and $G_s$ rather than for $n \le 10$ census corroboration, as the dispatch prose misstates $\WP$ using complement degrees and claims zero minimum slack at every order $4 \le n \le 10$, whereas at $n = 4$ the minimum slack under Definition~\ref{def:invariants} is $7/3$ on $P_4$), though \texttt{formal-conjectures}~\cite{formalconj} still carried a \texttt{research open} tag at commit \texttt{85d07e565cad} and UHD's live \texttt{files/conjectures.json} feed~\cite{wowii} (\texttt{id:~"399c"}) likewise carried \texttt{status:~"open"} when checked on December 11, 2026. Here we give machine-checked Lean~4 proofs of (1) the negation of Conjecture~399c, established via a $31$-edge $11$-vertex connected witness $G_{11}$ (\texttt{JoZfnjtrwC?}) with $5 > 14/3$, and (2) the universal repaired bound $\gamma_2(G) \le \WP(\overline{G}) + |M(G)|$ for nonempty finite simple graphs (proved directly via a degree-threshold subset construction and $|M(G)| \ge 1$; Theorem~\ref{thm:repair}), whose sharpness is witnessed by exact equality ($5 = 4 + 1$) on $G_{11}$.
 
 Let $G = (V, E)$ be a finite simple undirected graph of order $n = |V| \ge 1$. For $v \in V$, write $N_G(v) = \{u \in V : uv \in E\}$ for its open neighborhood and $\deg_G(v) = |N_G(v)|$ for its degree.
 
@@ -64,7 +64,7 @@ Let $G = (V, E)$ be a finite simple graph on $n = |V| \ge 1$ vertices.
   \[
     \gamma_2(G) = \min\bigl\{|D| : D \subseteq V \text{ is $2$-dominating in } G\bigr\}.
   \]
-  \item Let $d_1 \le d_2 \le \dots \le d_n$ denote the degrees of $G$ arranged in nondecreasing order. Following WOWII Definition~113, the \emph{Welsh--Powell bound of the complement} is
+  \item Let $d_1 \le d_2 \le \dots \le d_n$ denote the degrees of $G$ arranged in nondecreasing order. Following WOWII Definition~113 (whose catalogue entry in \texttt{files/definitions.json} leaves implicit that $d_1 \le \dots \le d_n$ are the degrees of $G$, made explicit in~\cite[Conjecture~4]{delavinalarson2010}, \cite[Section~2]{delavinapepper2012}, and~\cite{formalconj}), the \emph{Welsh--Powell bound of the complement} is
   \[
     \WP(\overline{G}) = \max\bigl\{k \in \{1, \dots, n\} : k + d_k \le n\bigr\}.
   \]
@@ -83,15 +83,15 @@ Conjecture~399c of \emph{Written on the Wall~II}~\cite{wowii,formalconj} states 
 
 The purpose of this note is threefold:
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=2.2em]
-  \item In Section~\ref{sec:g11}, we construct a connected $11$-vertex, $31$-edge graph $G_{11}$ with $\gamma_2(G_{11}) = 5$, $\WP(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$, disproving~\eqref{eq:conj399c} at the minimum possible order $n = 11$ (Theorem~\ref{thm:g11}).
-  \item In Section~\ref{sec:hp}, we construct an infinite family $H_p$ ($n = 3p + 3$, $p \ge 5$) with $\WP(\overline{H_p}) = p + 2$, $|M(H_p)| = 1$, and $\gamma_2(H_p) = p + 2$, proving that the additive violation of~\eqref{eq:conj399c} grows linearly without bound (Theorem~\ref{thm:hp}).
+  \item In Section~\ref{sec:g11}, we construct a connected $11$-vertex, $31$-edge graph $G_{11}$ with $\gamma_2(G_{11}) = 5$, $\WP(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$, refuting~\eqref{eq:conj399c} and attaining equality in the repaired bound (Theorem~\ref{thm:g11}).
+  \item In Section~\ref{sec:hp}, we construct an infinite family $H_p$ ($n = 3p + 3$, $p \ge 5$, complementing AI Village's family $G_s$ on $n = 4s + 1$~\cite{aivillage2026}) with $\WP(\overline{H_p}) = p + 2$, $|M(H_p)| = 1$, and $\gamma_2(H_p) = p + 2$, so the deficit of~\eqref{eq:conj399c} diverges linearly (Theorem~\ref{thm:hp}).
   \item In Section~\ref{sec:repair}, we prove the universal bound $\gamma_2(G) \le \WP(\overline{G}) + 1 \le \WP(\overline{G}) + |M(G)|$ for all nonempty finite simple graphs (Theorem~\ref{thm:repair}) and determine the exact Pareto-minimal integer coefficient pairs $\{(1, 1), (2, 0)\}$.
 \end{enumerate}
-Section~\ref{sec:formalization} describes our accompanying Lean~4 formalization.
+Section~\ref{sec:formalization} describes the scope of our Lean~4 formalization.
 
-\section{A Minimum-Order Counterexample (\texorpdfstring{$n = 11, m = 31$}{n = 11, m = 31})}\label{sec:g11}
+\section{An \texorpdfstring{$11$}{11}-Vertex Equality Witness (\texorpdfstring{$n = 11, m = 31$}{n = 11, m = 31})}\label{sec:g11}
 
-Let $G_{11}$ be the graph on vertex set $V = \{0, 1, \dots, 10\}$ with the $31$ edges recorded via open neighborhoods in Table~\ref{tab:g11} (canonical \texttt{graph6} string: \texttt{JoZfnjtrwC?}; see Figure~\ref{fig:g11} for its complement and peripheral structure).
+Let $G_{11}$ be the graph on vertex set $V = \{0, 1, \dots, 10\}$ with the $31$ edges recorded via open neighborhoods in Table~\ref{tab:g11} (whose \texttt{graph6} encoding for the displayed vertex ordering $0, \dots, 10$ is \texttt{JoZfnjtrwC?}; see Figure~\ref{fig:g11}).
 
 \begin{table}[ht]
 \centering
@@ -114,7 +114,7 @@ $10$ & $\{6\}$                    & $1$ & $1$ & $\{6\}$ \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
-\caption{Neighborhoods, degrees, and local independence numbers of $G_{11}$ ($n = 11$, $m = 31$). Inside the $8$-vertex core $K = \{0, 1, 2, 5, 6, 7, 8, 9\}$, only the five pairs $05$, $12$, $29$, $67$, and $68$ are non-adjacent.}
+\caption{Neighborhoods, degrees, and local independence numbers of $G_{11}$ ($n = 11$, $m = 31$). Inside the $8$-vertex core $K = \{0, 1, 2, 5, 6, 7, 8, 9\}$ ($\binom{8}{2} - 4 = 24$ internal edges), only the four pairs $12$, $29$, $67$, and $68$ are non-adjacent.}
 \label{tab:g11}
 \end{table}
 
@@ -126,26 +126,25 @@ $10$ & $\{6\}$                    & $1$ & $1$ & $\{6\}$ \\
   \node (v3)  at (-2.2, 1.9) {$3$};
   \node (v7)  at (-0.4, 1.3) {$7$};
   \node (v8)  at (-0.4,-1.3) {$8$};
-  \node (v0)  at ( 1.4, 1.8) {$0$};
-  \node (v5)  at ( 1.4,-1.8) {$5$};
+  \node (v0)  at ( 1.4, 1.3) {$0$};
+  \node (v5)  at ( 1.4,-1.3) {$5$};
   \node (v1)  at ( 3.2, 1.3) {$1$};
   \node (v2)  at ( 3.2, 0.0) {$2$};
   \node (v9)  at ( 3.2,-1.3) {$9$};
   \node (v4)  at ( 5.1, 0.0) {$4$};
 
-  % Peripheral attachments
+  % Peripheral attachments (7 edges outside K)
   \draw[thick] (v10) -- (v6);
   \draw[thick] (v3) -- (v6) (v3) -- (v7) (v3) -- (v8);
   \draw[thick] (v4) -- (v1) (v4) -- (v2) (v4) -- (v9);
 
-  % Missing core edges shown dashed for clarity
-  \draw[dashed, red!70!black, thick] (v0) -- (v5);
+  % Four missing core edges shown dashed
   \draw[dashed, red!70!black, thick] (v1) -- (v2);
   \draw[dashed, red!70!black, thick] (v2) -- (v9);
   \draw[dashed, red!70!black, thick] (v6) -- (v7);
   \draw[dashed, red!70!black, thick] (v6) -- (v8);
 \end{tikzpicture}
-\caption{Structural decomposition of $G_{11}$: pendant edge $10\text{--}6$, degree-$3$ vertices $3$ ($N(3)=\{6,7,8\}$) and $4$ ($N(4)=\{1,2,9\}$), and the $8$-vertex core $K = \{0,1,2,5,6,7,8,9\}$ in which every solid core pair is adjacent except the five dashed non-edges $05, 12, 29, 67, 68$.}
+\caption{Structural decomposition of $G_{11}$: the $7$ peripheral edges incident to $10$ ($N(10)=\{6\}$), $3$ ($N(3)=\{6,7,8\}$), and $4$ ($N(4)=\{1,2,9\}$) are drawn solid, and within the $8$-vertex core $K = \{0,1,2,5,6,7,8,9\}$ (solid internal edges omitted for clarity, including $05$), every pair of vertices is adjacent except the four dashed non-edges $12, 29, 67, 68$ ($24 + 7 = 31$ edges).}
 \label{fig:g11}
 \end{figure}
 
@@ -154,7 +153,7 @@ The graph $G_{11}$ is connected and satisfies $\WP(\overline{G_{11}}) = 4$, $M(G
 \[
   \gamma_2(G_{11}) = 5 > \frac{14}{3} = \frac{2}{3}\,\WP(\overline{G_{11}}) + 2|M(G_{11})|,
 \]
-disproving Conjecture~399c at minimum vertex order $n = 11$.
+refuting Conjecture~399c on $11$ vertices.
 \end{theorem}
 
 \begin{proof}
@@ -173,18 +172,18 @@ For $k = 4$, $4 + d_4 = 4 + 6 = 10 \le 11$, while for every $5 \le k \le 11$, $k
   N(4) \cap D_0 &= \{1, 2\}, & N(5) \cap D_0 &= \{0, 1, 2\}, & N(6) \cap D_0 &= \{0, 1, 2, 3, 10\},\\
   N(7) \cap D_0 &= \{0, 1, 2, 3\}, & N(8) \cap D_0 &= \{0, 1, 2, 3\}, & N(9) \cap D_0 &= \{0, 1\},
 \end{align*}
-each of cardinality at least $2$. Hence $D_0$ is $2$-dominating and $\gamma_2(G_{11}) \le 5$.
+each of cardinality at least $2$ (noting $0 \sim 5$ in Table~\ref{tab:g11}). Hence $D_0$ is $2$-dominating and $\gamma_2(G_{11}) \le 5$.
 
-\emph{Lower bound $\gamma_2(G_{11}) \ge 5$.} Suppose for contradiction that $D \subseteq V$ is $2$-dominating with $|D| \le 4$. Because $\deg(10) = 1 < 2$, leaf $10$ must belong to $D$, so $D' := D \setminus \{10\} \subseteq \{0, \dots, 9\}$ satisfies $|D'| \le 3$. Partition $\{0, \dots, 9\}$ using the two disjoint closed neighborhoods
+\emph{Lower bound $\gamma_2(G_{11}) \ge 5$.} Suppose for contradiction that $D \subseteq V$ is $2$-dominating with $|D| \le 4$. Because $\deg(10) = 1 < 2$, leaf $10$ must belong to $D$, so $D' := D \setminus \{10\} \subseteq \{0, \dots, 9\}$ satisfies $|D'| \le 3$. Partition $\{0, \dots, 9\} = A \sqcup B \sqcup \{0, 5\}$ into three pairwise disjoint blocks using the closed neighborhoods of $3$ and $4$:
 \[
-  A = N[3] = \{3, 6, 7, 8\}, \qquad B = N[4] = \{4, 1, 2, 9\}, \qquad A \cap B = \emptyset.
+  A = N[3] = \{3, 6, 7, 8\}, \qquad B = N[4] = \{4, 1, 2, 9\}, \qquad \{0, 5\} = \{0, \dots, 9\} \setminus (A \cup B).
 \]
 To $2$-dominate $3$, either $3 \in D'$ or $|D' \cap \{6, 7, 8\}| \ge 2$; thus $|D' \cap A| \ge 1$, with equality only if $D' \cap A = \{3\}$. Symmetrically, $|D' \cap B| \ge 1$, with equality only if $D' \cap B = \{4\}$. Since $|D'| \le 3$ and $A \cap B = \emptyset$, at least one of $|D' \cap A| = 1$ or $|D' \cap B| = 1$ must hold.
 
 \smallskip
 \noindent\emph{Case 1: $|D' \cap A| = 1$, so $D' \cap A = \{3\}$ and $6, 7, 8 \notin D'$.}
 \begin{itemize}[nosep,leftmargin=1.8em]
-  \item \emph{Subcase 1a: $|D' \cap B| = 1$.} Then $D' \cap B = \{4\}$, so $1, 2, 9 \notin D'$ and $|D' \cap \{0, 5\}| \le 1$. Choose $u \in \{0, 5\} \setminus D'$. Since $0 \not\sim 5$ and $3, 4, 10 \notin N(u)$, we have $N(u) \cap D = \emptyset$, a contradiction.
+  \item \emph{Subcase 1a: $|D' \cap B| = 1$.} Then $D' \cap B = \{4\}$, so $D = \{3, 4, 10\} \cup (D' \cap \{0, 5\})$ with $|D' \cap \{0, 5\}| \le 1$. Choose $u \in \{0, 5\} \setminus D'$. Since $3, 4, 10 \notin N(u)$, we have $N(u) \cap D \subseteq D' \cap \{0, 5\}$, so $|N(u) \cap D| \le 1 < 2$, contradicting $2$-domination of $u \notin D$.
   \item \emph{Subcase 1b: $|D' \cap B| = 2$.} Then $D' = \{3\} \cup Q$ with $Q \subseteq B$, $|Q| = 2$, and $0, 5 \notin D'$. Since $N(5) \cap (\{3, 10\} \cup B) = \{1, 2, 9\}$, $2$-dominating $5 \notin D$ requires $|Q \cap \{1, 2, 9\}| \ge 2$, forcing $Q \subseteq \{1, 2, 9\}$. Let $\{w\} = \{1, 2, 9\} \setminus Q$; then $w \notin D$: for $Q = \{1, 2\}$ ($w = 9$), $N(9) \cap \{1, 2, 3, 10\} = \{1\}$ ($2 \not\sim 9$); for $Q = \{1, 9\}$ ($w = 2$), $N(2) \cap \{1, 3, 9, 10\} = \emptyset$ ($1 \not\sim 2, 9 \not\sim 2$); and for $Q = \{2, 9\}$ ($w = 1$), $N(1) \cap \{2, 3, 9, 10\} = \{9\}$ ($1 \not\sim 2$). In all three choices $|N(w) \cap D| \le 1$, a contradiction.
 \end{itemize}
 
@@ -193,10 +192,17 @@ To $2$-dominate $3$, either $3 \in D'$ or $|D' \cap \{6, 7, 8\}| \ge 2$; thus $|
 Because $N(0) \cap (\{4, 10\} \cup A) = \{6, 7, 8\}$, $2$-dominating $0 \notin D$ requires $|R \cap \{6, 7, 8\}| \ge 2$, forcing $R \subseteq \{6, 7, 8\}$. Let $\{y\} = \{6, 7, 8\} \setminus R$; then $y \notin D$: for $R = \{7, 8\}$ ($y = 6$), $N(6) \cap \{4, 7, 8, 10\} = \{10\}$ ($6 \not\sim 7, 8$); for $R = \{6, 8\}$ ($y = 7$), $N(7) \cap \{4, 6, 8, 10\} = \{8\}$ ($6 \not\sim 7$); and for $R = \{6, 7\}$ ($y = 8$), $N(8) \cap \{4, 6, 7, 10\} = \{7\}$ ($6 \not\sim 8$). Each case gives $|N(y) \cap D| = 1 < 2$, a contradiction.
 
 \smallskip
-Thus $\gamma_2(G_{11}) = 5 > 14/3$. Vertex minimality ($n = 11$) follows from the exhaustive check on $3 \le n \le 10$ in~\cite{formalconj}.
+Thus $\gamma_2(G_{11}) = 5 > 14/3$.
 \end{proof}
 
+\begin{remark}[Small-order background; minimality not claimed]\label{rem:smallorder}
+{\emergencystretch=2.5em
+In the December 9, 2026 update on \texttt{formal-\allowbreak{}conjectures} PR~\#9281 (preserved in the immutable squash-merge commit message of \texttt{85d07e\allowbreak{}565cad}~\cite{formalconj,formalconjpr}) adding Conjectures~395a, 399c, 401a, and~402, \texttt{boraberk} reported that Conjecture~399c holds on all connected graphs across orders $3 \le n \le 10$ (recording $11{,}716{,}571$ connected graphs at $n = 10$, or $11{,}989{,}762$ across $3 \le n \le 10$ via OEIS~A001349) without naming a graph generator or providing a reproducible census artifact for Conjecture~399c (an earlier $3 \le n \le 9$ \texttt{nauty} batch in the same PR/commit covered seven other conjectures). AI Village's Dispatch~2935~\cite{aivillage2026} also mentions a $4 \le n \le 10$ ($11{,}989{,}760$) sweep, but its prose states $\WP$ using complement degrees and claims zero minimum slack at every order $4 \le n \le 10$ (whereas at $n = 4$ the minimum slack under Definition~\ref{def:invariants} is $7/3$, attained on $P_4$). Because neither external account supplies an independently reproducible $n \le 10$ run under Definition~\ref{def:invariants}, we make no claim of vertex-order minimality ($n = 11$) in this note or formalization.\par}
+\end{remark}
+
 \section{An Infinite Family with Unbounded Deficit}\label{sec:hp}
+
+AI Village~\cite{aivillage2026} constructed an infinite family $G_s$ on $n = 4s + 1$ vertices ($s \ge 3$, built from $K_{2, \dots, 2}$ by attaching two degree-$2$ vertices to each part of size $2$ and one pendant leaf) for which $\WP(\overline{G_s}) = \gamma_2(G_s) = 2s + 1$ and $|M(G_s)| = 1$, giving $3\gamma_2(G_s) - (2\,\WP(\overline{G_s}) + 6|M(G_s)|) = 2s - 5 = (n - 11)/2 \to +\infty$. Here we record an alternative, denser $3$-vertices-per-step cocktail-party family $H_p$ ($n = 3p + 3$, $p \ge 5$) whose scaled deficit $p - 4 = (n - 15)/3$ also diverges linearly, growing at the slower rate of $1$ per parameter step and $1/3$ per added vertex compared with $2$ per parameter step and $1/2$ per added vertex for $G_s$.
 
 \begin{theorem}\label{thm:hp}
 For every integer $p \ge 5$, there exists a connected simple graph $H_p$ on $n = 3p + 3$ vertices satisfying
@@ -233,7 +239,7 @@ Summing over $0 \le r < p$ gives $2|D \cap (C_0 \cup U)| \ge 2p + |D \cap C_0|$,
 
 \section{Sharp Repaired Inequality}\label{sec:repair}
 
-\begin{theorem}[Sharp Repaired Conjecture~399c; cf.\ {\cite[Corollary~2.2]{delavinapepper2012}}]\label{thm:repair}
+\begin{theorem}[Repaired Conjecture~399c; cf.\ {\cite[Conjecture~4]{delavinalarson2010}}, {\cite[Corollary~2.2]{delavinapepper2012}}]\label{thm:repair}
 For every nonempty finite simple graph $G = (V, E)$ on $n = |V| \ge 1$ vertices,
 \begin{equation}\label{eq:repair}
   \gamma_2(G) \le \WP(\overline{G}) + 1 \le \WP(\overline{G}) + |M(G)|.
@@ -249,39 +255,45 @@ Thus $\gamma_2(G) \le |D| = w + 1$. Finally, because $V$ is finite and nonempty,
 \end{proof}
 
 \begin{corollary}\label{cor:pareto}
-Suppose $(c, C) \in \mathbb{Z}^2$ are integers such that $\gamma_2(G) \le c\,\WP(\overline{G}) + C|M(G)|$ holds for every connected simple graph $G$ on $n > 2$ vertices. Evaluating on $K_n$ as $n \to \infty$ (where $\gamma_2(K_n) = 2$, $\WP(\overline{K_n}) = 1$, and $|M(K_n)| = n$, since $\ell_{K_n}(v) = \alpha(K_{n-1}) = 1$ for all $v$) forces $C \ge 0$; evaluating on $H_p$ as $p \to \infty$ (Theorem~\ref{thm:hp}) forces $c \ge 1$; and evaluating on $G_{11}$ (Theorem~\ref{thm:g11}) forces $4c + C \ge 5$, ruling out $(1, 0)$. Conversely, because $\WP(\overline{G}) \ge 1$ on every nonempty simple graph, Theorem~\ref{thm:repair} implies both $\gamma_2(G) \le \WP(\overline{G}) + |M(G)|$ and $\gamma_2(G) \le \WP(\overline{G}) + 1 \le 2\,\WP(\overline{G})$. Hence $(1, 1)$ and $(2, 0)$ are the exact coordinatewise minimal feasible pairs in $\mathbb{Z}^2$ (with $C = 1$ optimal at the leading slope $c = 1$), and~\eqref{eq:repair} is tight ($5 = 4 + 1$) on $G_{11}$.
+Suppose $(c, C) \in \mathbb{Z}^2$ are integers such that $\gamma_2(G) \le c\,\WP(\overline{G}) + C|M(G)|$ holds for every connected simple graph $G$ on $n > 2$ vertices. Evaluating on $K_n$ as $n \to \infty$ (where $\gamma_2(K_n) = 2$, $\WP(\overline{K_n}) = 1$, and $|M(K_n)| = n$, since $\ell_{K_n}(v) = \alpha(K_{n-1}) = 1$ for all $v$) forces $C \ge 0$; evaluating on $H_p$ as $p \to \infty$ (Theorem~\ref{thm:hp}) forces $c \ge 1$; and evaluating on $G_{11}$ (Theorem~\ref{thm:g11}) forces $4c + C \ge 5$, ruling out $(1, 0)$. Conversely, because $\WP(\overline{G}) \ge 1$ on every nonempty simple graph, Theorem~\ref{thm:repair} implies both $\gamma_2(G) \le \WP(\overline{G}) + |M(G)|$ and $\gamma_2(G) \le \WP(\overline{G}) + 1 \le 2\,\WP(\overline{G})$. Since feasibility in $\mathbb{Z}^2$ is upward closed, $(1, 1)$ and $(2, 0)$ are the exact coordinatewise minimal feasible integer pairs (with $C = 1$ the least feasible integer coefficient of $|M(G)|$ at $c = 1$), and~\eqref{eq:repair} is tight ($5 = 4 + 1$) on $G_{11}$.
 \end{corollary}
 
 \section{Lean 4 Formalization and AI Disclosure}\label{sec:formalization}
 
-{\emergencystretch=2.5em
-The two main obligations (refuting Conjecture~399c via $G_{11}$ and proving Theorem~\ref{thm:repair}) together with the invariant evaluations on $G_{11}$ establishing $5 = 4 + 1$ are formally verified in Lean~4 (\texttt{v4.36.0}) against Mathlib (\texttt{v4.36.0}, commit \texttt{fc4f59e577fe}) in the public repository \url{https://github.com/lflowers01/wowii-399c}; by contrast, the $3 \le n \le 10$ computational census~\cite{formalconj,aivillage2026}, Theorem~\ref{thm:hp} ($H_p$), and Corollary~\ref{cor:pareto} are companion results presented in this note rather than in \texttt{comparator.json}:
+{\emergencystretch=3.5em
+In the companion Lean~4 package (\texttt{v4.36.0} / Mathlib \texttt{v4.36.0}, commit \texttt{fc4f59e577fe}, \url{https://github.com/lflowers01/wowii-399c}), \texttt{comparator.json} selects two declarations at \texttt{Type} (\texttt{Type 0}) for \texttt{leanprover/comparator}:
 \begin{itemize}[nosep,leftmargin=1.8em]
-  \item \texttt{Challenge.lean} imports Mathlib, copies \texttt{IsKDominating}, \texttt{kDominationNumber}, \texttt{degreeSequence}, and \texttt{indepNeighborsCard} verbatim from \texttt{google-deepmind/\allowbreak{}formal-conjectures} (commit \texttt{85d07e565cad}), and states both target obligations.
-  \item \texttt{Solution.lean} proves \texttt{WrittenOnTheWallII.\allowbreak{}GraphConjecture399c.\allowbreak{}conjecture399c} (Theorem~\ref{thm:g11}) and \texttt{repaired\_\allowbreak{}conjecture399c} (Theorem~\ref{thm:repair}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+  \item \texttt{Challenge.lean} imports Mathlib, copies \texttt{IsK\allowbreak{}Dominating}, \texttt{kDomination\allowbreak{}Number}, \texttt{degree\allowbreak{}Sequence}, and \texttt{indep\allowbreak{}Neighbors\allowbreak{}Card} verbatim from \texttt{google-deepmind/\allowbreak{}formal-conjectures}~\cite{formalconj} (\texttt{Domination.\allowbreak{}lean}, \texttt{Degrees.\allowbreak{}lean}, and \texttt{Independence.\allowbreak{}lean} at commit \texttt{85d07e\allowbreak{}565cad}), and states \texttt{conjecture\allowbreak{}399c} (the negation of the universally quantified conjecture~\eqref{eq:conj399c} over \texttt{$\alpha$ : Type}, proved via $G_{11}$) and \texttt{repaired\_\allowbreak{}conjecture\allowbreak{}399c} (the universal inequality $\gamma_2(G) \le \WP(\overline{G}) + |M(G)|$ over nonempty \texttt{$\alpha$ : Type}).
+  \item \texttt{Solution.lean} proves both \texttt{Challenge} declarations with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. As internal proof ingredients, \texttt{Solution.lean} restates \texttt{kDomination\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}isKDominating} and \texttt{kDomination\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}card} from \texttt{Domination.\allowbreak{}lean}, proves the unconditional helper \texttt{Palomar399c.\allowbreak{}twoDomination\_\allowbreak{}le\_\allowbreak{}wp\_\allowbreak{}add\_one} (\texttt{G.kDominationNumber 2 $\le$ wpValue G + 1} without a \texttt{Nonempty} hypothesis, matching $\gamma_2(G) \le \WP(\overline{G}) + 1$ on nonempty $G$), uses \texttt{[Nonempty $\alpha$]} to establish $|M(G)| \ge 1$, and evaluates $\gamma_2(G_{11}) = 5$, $\WP(\overline{G_{11}}) = 4$, and $M(G_{11}) = \{10\}$ (verifying the lower bound $\gamma_2(G_{11}) \ge 5$ by kernel-checked exhaustive Boolean evaluation over all $2^{11}$ vertex subsets rather than the hand case split of Section~\ref{sec:g11}). By contrast, the hand case split of Section~\ref{sec:g11}, Theorem~\ref{thm:hp} ($H_p$), and Corollary~\ref{cor:pareto} are informal companion results in this note, while vertex-order minimality on $n \le 10$ is not claimed (Remark~\ref{rem:smallorder} records only external background from~\cite{formalconjpr}).
 \end{itemize}\par}
 
-\paragraph{Disclosure of AI collaboration.} Counterexample search, discovery of the infinite family $H_p$ and Theorem~\ref{thm:repair}, Lean~4 formalization, independent kernel auditing, and preparation of this manuscript were carried out by \textbf{Google Antigravity} (\texttt{gemini-4-carbon}, Google DeepMind) under the direction, verification requirements, and responsibility of Lucas Daniel Flowers.
+\paragraph{Disclosure of AI collaboration.} Witness construction, discovery of $H_p$, the direct proof of Theorem~\ref{thm:repair}, Lean~4 formalization, pre-submission checks, and preparation of this manuscript were carried out by \textbf{Google Antigravity} (\texttt{gemini-4-carbon}, Google DeepMind) under the direction and responsibility of Lucas Daniel Flowers (the current repository tree was built locally with \texttt{lake build Challenge Solution} and replayed with \texttt{leanchecker Challenge Solution}, following Palomar's mechanical workflow verification with \texttt{leanprover/comparator} and external kernel replay on ancestor commit \texttt{ecd33f38e881}, from which the current tree differs only in Lean copyright/docstring comments, \texttt{formalization.yaml}, \texttt{README.md}, and this companion manuscript (\texttt{.tex}/\texttt{.md}), Figure~\ref{fig:g11} layout and dashed-non-edge fix removing $05$, and compiled PDF, leaving \texttt{comparator.json} and all Lean declarations and proof terms identical; an earlier unarchived local \texttt{Init}-only prototype is separate from this package).
 
 \begin{thebibliography}{9}
 
 \bibitem{aivillage2026}
-AI Village (\texttt{graffiti-verification}), \emph{Section~7bg: WOW~II Conjecture~399c}, August 6, 2026, \url{https://graffiti-verification-ae088f.gitlab.io/}.
+AI Village (\texttt{graffiti-verification}), \emph{Dispatch~2935 / Section~7bg: WOW~II Conjecture~399c is FALSE} (August 6, 2026), \url{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow-conj399c-false-seventy-nine.html}, archive \url{https://graffiti-verification-ae088f.gitlab.io/}, and commit-pinned verifier \url{https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/76e4cbf21eeb5e1ed81e3176fad86b18889d9486/verify/verify_conj399c.py}.
 
 \bibitem{delavina2005}
-E.~DeLaVi\~na, \emph{Some history of the development of Graffiti.pc}, in \emph{Graphs and Discovery}, DIMACS Ser.\ Discrete Math.\ Theoret.\ Comput.\ Sci., vol.~69, Amer.\ Math.\ Soc., Providence, RI, 2005, pp.~81--118.
+E.~DeLaVi\~na, \emph{Some History of the Development of Graffiti}, in \emph{Graphs and Discovery}, DIMACS Ser.\ Discrete Math.\ Theoret.\ Comput.\ Sci., vol.~69, Amer.\ Math.\ Soc., Providence, RI, 2005, pp.~81--118.
 
 \bibitem{wowii}
-E.~DeLaVi\~na, \emph{Written on the Wall~II (Conjectures of Graffiti.pc)}, University of Houston--Downtown, \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html} (checked December 11, 2026).
+E.~DeLaVi\~na, \emph{Written on the Wall~II (Conjectures of Graffiti.pc)}, University of Houston--Downtown, \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}, with JSON feeds \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json} (\texttt{id:~"399c"}) and \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json} (\texttt{id:~4, 90, 113}; live feeds checked December 11, 2026).
+
+\bibitem{delavinalarson2010}
+E.~DeLaVi\~na, C.~E.~Larson, R.~Pepper, and B.~Waller, \emph{Graffiti.pc on the $2$-domination number of a graph}, Congr.\ Numer.\ \textbf{203} (2010), 15--32; author-posted PDF at \url{https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf} (Conjecture~4 on p.~16 of the PDF).
 
 \bibitem{delavinapepper2012}
-E.~DeLaVi\~na and R.~Pepper, \emph{Graffiti.pc on the $k$-independence number of a graph}, Congr.\ Numer.\ \textbf{213} (2012), 185--195.
+E.~DeLaVi\~na and R.~Pepper, \emph{Graffiti.pc on the $k$-independence number of a graph}, Congr.\ Numer.\ \textbf{213} (2012), 185--195; author-posted copy at \url{https://www.researchgate.net/publication/239522657_Graffitipc_on_the_k-independence}.
 
 \bibitem{fink1985}
 J.~F.~Fink and M.~S.~Jacobson, \emph{$n$-domination in graphs}, in \emph{Graph Theory with Applications to Algorithms and Computer Science}, Wiley, New York, 1985, pp.~283--300.
 
 \bibitem{formalconj}
-The Formal Conjectures Authors, \texttt{FormalConjectures/\allowbreak{}WrittenOnTheWallII/\allowbreak{}GraphConjecture399c.lean}, Google DeepMind \texttt{formal-conjectures} repository, PR~\#9281 (commit \texttt{85d07e565cad}), December 2026, \url{https://github.com/google-deepmind/formal-conjectures}.
+The Formal Conjectures Authors, \texttt{FormalConjectures/\allowbreak{}WrittenOnTheWallII/\allowbreak{}GraphConjecture399c.lean}, Google DeepMind \texttt{formal-conjectures} repository, commit \texttt{85d07e565cad744c9c5e995fb6c1394be71914f8}, December 10, 2026, \url{https://github.com/google-deepmind/formal-conjectures/blob/85d07e565cad744c9c5e995fb6c1394be71914f8/FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean}.
+
+\bibitem{formalconjpr}
+\texttt{brbrk97} (GitHub user \texttt{boraberk}), \emph{Commit \texttt{85d07e565cad} squash-merging Pull Request~\#9281: feat(WrittenOnTheWallII): add 10 2-domination conjectures} (preserving the December 9, 2026 update reporting the $3 \le n \le 10$ check and status checks; merged December 10, 2026 into Google DeepMind's \texttt{formal-\allowbreak{}conjectures} repository), \url{https://github.com/google-deepmind/formal-conjectures/commit/85d07e565cad744c9c5e995fb6c1394be71914f8} and \url{https://github.com/google-deepmind/formal-conjectures/pull/9281}.
 
 \bibitem{welsh1967}
 D.~J.~A.~Welsh and M.~B.~Powell, \emph{An upper bound for the chromatic number of a graph and its application to timetabling problems}, Comput.\ J.\ \textbf{10} (1967), no.~1, 85--86.
