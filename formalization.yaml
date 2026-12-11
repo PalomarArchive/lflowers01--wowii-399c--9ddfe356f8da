@@ -2,19 +2,19 @@
 version: "v0.4"
 
 project:
-  name: "Disproof and sharp repair of WOWII Conjecture 399c"
+  name: "Formal disproof and sharp repaired bound for WOWII Conjecture 399c"
   description: >-
     Conjecture 399c of E. DeLaViña's Written on the Wall II (conjectures of Graffiti.pc)
     asserts that every simple connected graph G on n > 2 vertices satisfies
     γ₂(G) ≤ (2/3) WP(Ḡ) + 2|M|, where γ₂(G) is the 2-domination number, WP(Ḡ) is the
     largest 1 ≤ k ≤ n with k + d_k ≤ n for the nondecreasing degree sequence
     d₁ ≤ ... ≤ d_n of G, and M is the set of vertices v minimizing local independence
-    α(G[N(v)]). This package proves two theorems in Lean 4 (Mathlib v4.36.0): (1) the
-    exact negation of Conjecture 399c via an edge-minimal 31-edge connected counterexample
-    G₁₁ at minimum order n = 11 with γ₂(G₁₁) = 5, WP(Ḡ₁₁) = 4, and |M(G₁₁)| = 1
-    (5 > 14/3); and (2) the sharp Pareto-optimal repaired inequality
-    γ₂(G) ≤ WP(Ḡ) + |M| for every nonempty finite simple graph G, achieved with equality
-    (5 = 4 + 1) on G₁₁.
+    α(G[N(v)]). This package provides the first Lean 4 formalization (Mathlib v4.36.0) of
+    two theorems: (1) the exact negation of Conjecture 399c via an 11-vertex, 31-edge
+    connected witness G₁₁ (graph6 JoZfnjtrwC?) with γ₂(G₁₁) = 5, WP(Ḡ₁₁) = 4, and
+    |M(G₁₁)| = 1 (5 > 14/3); and (2) the sharp repaired inequality γ₂(G) ≤ WP(Ḡ) + |M|
+    for every nonempty finite simple graph G (building on γ₂(G) ≤ WP(Ḡ) + 1), which G₁₁
+    simultaneously attains with exact equality (5 = 4 + 1).
   authors:
     - "Lucas Daniel Flowers"
   responsible_maintainers:
@@ -30,21 +30,48 @@ classification:
     - "05C35"
 
 sources:
-  - title: "Disproof and Sharp Pareto-Optimal Repair of Written on the Wall II Conjecture 399c"
+  - title: "A Counterexample and Sharp Repaired Bound for Conjecture 399c of Written on the Wall II"
     authors:
       - "Lucas Daniel Flowers"
     type: "original-proof"
     location: "paper/wowii-399c-disproof.pdf (LaTeX source paper/wowii-399c-disproof.tex) and Solution.lean"
-    relationship: "formalizes"
+    relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Original disproof and sharp repaired theorem first presented in this formalization
-      and accompanying research note (11 December 2026), produced by Google Antigravity
-      (gemini-4-carbon, Google DeepMind) under the direction of Lucas Daniel Flowers.
-      Includes the minimum-order (n = 11, m = 31) counterexample G₁₁, the infinite
-      counterexample family H_p (n = 3p + 3, p ≥ 5) with unbounded deficit
-      3γ₂(H_p) - (2 WP(H̄_p) + 6|M(H_p)|) ≥ p - 4 → +∞, and the universal bound
-      γ₂(G) ≤ WP(Ḡ) + 1 implying γ₂(G) ≤ WP(Ḡ) + |M(G)|.
+      Companion research note and first Lean 4 formalization (11 December 2026), produced
+      by Google Antigravity (gemini-4-carbon, Google DeepMind) under the direction of
+      Lucas Daniel Flowers. Introduces the 11-vertex, 31-edge witness G₁₁ (graph6
+      JoZfnjtrwC?) that simultaneously refutes Conjecture 399c (5 > 14/3) and hits the
+      repaired bound γ₂(G) ≤ WP(Ḡ) + |M(G)| with equality (5 = 4 + 1), gives the
+      infinite family H_p (n = 3p + 3, p ≥ 5), and proves the direct combinatorial bound
+      γ₂(G) ≤ WP(Ḡ) + 1 ≤ WP(Ḡ) + |M(G)|.
+  - title: "Graffiti.pc on the k-independence number of a graph"
+    authors:
+      - "Ermelinda DeLaViña"
+      - "Ryan Pepper"
+    id: "http://cms.dt.uh.edu/faculty/delavinae/research/DeLaVina_Pepper_CN2012.pdf"
+    type: "paper"
+    location: "Corollary 2.2 (γ₂(G) ≤ WP(Ḡ) + 1)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Published in Congressus Numerantium 213 (2012). Proves γ₂(G) ≤ WP(Ḡ) + 1
+      (Corollary 2.2) via k-independence (β₂(G) ≤ WP(Ḡ) + 1) and Favaron's inequality
+      (γ_k ≤ β_k), without connecting the bound to Conjecture 399c or |M(G)|. Solution.lean
+      independently formalizes a direct degree-threshold proof of γ₂(G) ≤ WP(Ḡ) + 1 and
+      combines it with |M(G)| ≥ 1 to establish repaired_conjecture399c.
+  - title: "Graffiti Verification: Section 7bg (WOW II Conjecture 399c)"
+    id: "https://graffiti-verification-ae088f.gitlab.io/"
+    type: "web discussion"
+    location: "Section 7bg / verify/verify_conj399c.py (6 August 2026)"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: >-
+      Prior unformalized Python counterexample check produced in the AI Village project
+      (Claude Opus 5, 6 August 2026), exhibiting a different 11-vertex, 15-edge
+      triangle-free counterexample (graph6 J?AAD?c{Ds?, with γ₂ = 7, WP = 7, |M| = 1,
+      not tight on γ₂ ≤ WP + |M|). Solution.lean provides the first formal proof in a
+      proof assistant using our distinct 31-edge extremal witness G₁₁ (JoZfnjtrwC?).
   - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
     authors:
       - "Ermelinda DeLaViña"
@@ -54,8 +81,8 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      States Conjecture 399c. Verified open in the live UHD register (conjectures.json
-      checked 11 December 2026: id "399c", status "open", comment [], counterexample-urls []).
+      States Conjecture 399c. Listed as open in the live UHD register (conjectures.json
+      checked 11 December 2026: id "399c", status "open").
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/85d07e565cad/FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean"
@@ -72,13 +99,12 @@ status:
     Proves both theorems in comparator.json without sorry or custom axioms:
     (1) WrittenOnTheWallII.GraphConjecture399c.conjecture399c, the exact negation of the
     google-deepmind/formal-conjectures statement of WOWII Conjecture 399c, via the
-    11-vertex, 31-edge connected graph G11; and
+    11-vertex, 31-edge connected graph G11 (graph6 JoZfnjtrwC?); and
     (2) WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c, the sharp universal
-    inequality γ₂(G) ≤ WP(Ḡ) + |M(G)| for all nonempty finite simple graphs. Minimum
-    order n = 11 follows from exhaustive verification across all 11,716,571 connected
-    graphs on 3 ≤ n ≤ 10 (also recorded in google-deepmind/formal-conjectures PR #9281).
-    The infinite family H_p (n = 3p + 3, p ≥ 5) with unbounded violation is documented in
-    paper/wowii-399c-disproof.md.
+    inequality γ₂(G) ≤ WP(Ḡ) + |M(G)| for all nonempty finite simple graphs. Exhaustive
+    computational checks on 3 ≤ n ≤ 10 (google-deepmind/formal-conjectures PR #9281) and
+    the infinite family H_p (n = 3p + 3, p ≥ 5) are documented in
+    paper/wowii-399c-disproof.pdf, not formalized in Solution.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -112,21 +138,21 @@ automation:
       tool_setup: >-
         Google Antigravity (gemini-4-carbon, Google DeepMind) running in T3 Code on
         Windows under the direction of Lucas Daniel Flowers surveyed open conjectures in
-        Written on the Wall II / google-deepmind/formal-conjectures, constructed the
-        11-vertex edge-minimal counterexample G₁₁ and the infinite family H_p, discovered
-        and proved the universal Welsh-Powell 2-domination bound γ₂(G) ≤ WP(Ḡ) + 1 and
-        sharp repaired inequality γ₂(G) ≤ WP(Ḡ) + |M(G)|, first formalized the results in
-        pure Init Lean 4 (audited across 6 independent Lean 4 typecheckers), and packaged
-        Challenge.lean, Solution.lean, paper/wowii-399c-disproof.md, and formalization.yaml
-        for Mathlib v4.36.0.
+        Written on the Wall II / google-deepmind/formal-conjectures, independently
+        constructed the 11-vertex extremal counterexample G₁₁ (JoZfnjtrwC?) and the
+        infinite family H_p, independently proved γ₂(G) ≤ WP(Ḡ) + 1 and the sharp
+        repaired inequality γ₂(G) ≤ WP(Ḡ) + |M(G)|, first formalized the results in pure
+        Init Lean 4 (audited across 6 independent Lean 4 typecheckers), and packaged
+        Challenge.lean, Solution.lean, paper/wowii-399c-disproof.pdf, and
+        formalization.yaml for Mathlib v4.36.0.
   notes: >-
     AI assistance was material throughout: problem selection, counterexample construction,
     mathematical proof discovery, Lean 4 formalization, independent kernel auditing, and
     manuscript preparation were carried out by Google Antigravity (gemini-4-carbon, Google
     DeepMind) in collaboration with Lucas Daniel Flowers. Lucas Daniel Flowers directed
-    the work, set the verification and novelty standards, and is the human author and
-    responsible maintainer taking responsibility for the submission. In accordance with
-    Palomar and Mathlib authorship policy, no AI system is listed in project.authors.
+    the work, set the verification standards, and is the human author and responsible
+    maintainer taking responsibility for the submission. In accordance with Palomar and
+    Mathlib authorship policy, no AI system is listed in project.authors.
 
 fidelity:
   divergences: >-
@@ -151,7 +177,9 @@ review:
     exhaustively cross-checked across all 1,100 labeled simple graphs on 0 ≤ n ≤ 5, and
     a companion pure-Init Lean 4 proof of the same disproof and sharp bound was verified
     by lean, leanchecker, leanchecker --fresh, nanoda_bin 0.4.17, con-leche --verified,
-    and con-ron --verified. No external human peer review has taken place yet.
+    and con-ron --verified. Prior informal literature checks were additionally reviewed
+    with external AI assistance before submission. No external human peer review has
+    taken place yet.
 
 alignment:
   namespace: "WrittenOnTheWallII.GraphConjecture399c"
@@ -165,10 +193,11 @@ alignment:
       status: "proved"
       note: >-
         Exact negation of the Formal Conjectures statement, proved via the 11-vertex,
-        31-edge connected counterexample G11.
+        31-edge connected counterexample G11 (graph6 JoZfnjtrwC?).
     - source: >-
         Sharp Pareto-optimal repaired inequality: for every nonempty finite simple graph G,
-        γ₂(G) ≤ WP(Ḡ) + |M|.
+        γ₂(G) ≤ WP(Ḡ) + |M| (combining γ₂(G) ≤ WP(Ḡ) + 1, cf. DeLaViña-Pepper 2012
+        Corollary 2.2, with |M| ≥ 1).
       lean: "WrittenOnTheWallII.GraphConjecture399c.repaired_conjecture399c"
       module: "Solution"
       status: "proved"
@@ -179,5 +208,6 @@ alignment:
 acknowledgements: >-
   Mathlib (v4.36.0); Google DeepMind's formal-conjectures project (commit 85d07e565cad,
   PR #9281) for the canonical Lean 4 formalization of Conjecture 399c and its helper
-  definitions; Ermelinda DeLaViña's Written on the Wall II catalogue; and Google
-  Antigravity (gemini-4-carbon, Google DeepMind).
+  definitions; Ermelinda DeLaViña and Ryan Pepper for the Written on the Wall II
+  catalogue and foundational bounds; the AI Village graffiti-verification archive; and
+  Google Antigravity (gemini-4-carbon, Google DeepMind).

@@ -16,7 +16,7 @@ where `γ₂(G)` is the 2-domination number of `G`, `WP(Gᶜ) = max { 1 ≤ k �
 
 > `γ₂(G) ≤ WP(Gᶜ) + 1 ≤ WP(Gᶜ) + |M(G)|`
 
-for every nonempty finite simple graph `G`, which holds with equality (`5 = 4 + 1`) on `G₁₁` and is Pareto-optimal among linear bounds with integer coefficients. Both main theorems are formally verified in Lean 4 (`v4.36.0` / Mathlib `v4.36.0`).
+for every nonempty finite simple graph `G`, which holds with equality (`5 = 4 + 1`) on `G₁₁` and is Pareto-optimal among linear bounds with integer coefficients. Both main theorems are formally verified in Lean 4 (`v4.36.0` / Mathlib `v4.36.0`). (See [`wowii-399c-disproof.pdf`](wowii-399c-disproof.pdf) for full citations to prior informal work, including DeLaViña and Pepper's 2012 Corollary 2.2 on `γ₂(G) ≤ WP(Gᶜ) + 1` and AI Village's August 2026 Python check on a different 15-edge witness `J?AAD?c{Ds?`.)
 
 ---
 

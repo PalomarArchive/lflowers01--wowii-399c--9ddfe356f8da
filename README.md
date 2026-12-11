@@ -12,7 +12,7 @@
 ## At a Glance (Plain-English Summary)
 
 - **What was open:** Conjecture 399c from Ermelinda DeLaViña's *Written on the Wall II* open-problem catalogue (and listed as an open research conjecture in Google DeepMind's [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/85d07e565cad/FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean)) claimed a universal upper bound on how many vertices are needed to "2-dominate" any connected graph on more than 2 vertices. Exhaustive computer searches had tested all **11,716,571** connected graphs on 3 to 10 vertices without finding a single counterexample.
-- **What we solved:** **Lucas Daniel Flowers** and **Google Antigravity** (`gemini-4-carbon`, Google DeepMind) proved that the conjecture is **false** starting at **11 vertices** (constructing an 11-vertex, 31-edge connected graph `G₁₁` where the conjecture allows at most `14/3 ≈ 4.67` vertices, while `5` are required), proved that the violation grows without bound on larger graphs, and proved the **exact sharp repaired inequality** (`γ₂(G) ≤ WP(Gᶜ) + |M(G)|`) for every nonempty finite simple graph.
+- **What we solved:** **Lucas Daniel Flowers** and **Google Antigravity** (`gemini-4-carbon`, Google DeepMind) provide the **first formal Lean 4 proof** refuting Conjecture 399c via a new 11-vertex, 31-edge connected witness `G₁₁` (`graph6`: `JoZfnjtrwC?`, where the conjecture allows at most `14/3 ≈ 4.67` vertices while `5` are required), construct an infinite family `Hₚ` showing the violation is unbounded, and formally prove the **sharp repaired inequality** (`γ₂(G) ≤ WP(Gᶜ) + |M(G)|`) for every nonempty finite simple graph — which `G₁₁` hits with exact equality (`5 = 4 + 1`).
 - **How you know it is 100% verified:** Every step is machine-checked in the **Lean 4** proof assistant ([`Solution.lean`](Solution.lean)) with zero unproved assumptions (`0 sorry`) and audited against the verbatim problem statement ([`Challenge.lean`](Challenge.lean)) by [`leanprover/comparator`](https://github.com/leanprover/comparator).
 
 ---
@@ -28,7 +28,9 @@ where:
 - `WP(Gᶜ) = max { 1 ≤ k ≤ n : k + dₖ ≤ n }` for the nondecreasing degree sequence `d₁ ≤ d₂ ≤ ... ≤ dₙ` of `G` (`SimpleGraph.degreeSequence G`);
 - `M(G)` is the set of vertices `v` minimizing open-neighborhood independence `α(G[N(v)])` (`SimpleGraph.indepNeighborsCard G v`).
 
-Although the inequality holds for all **11,716,571** connected graphs on `3 ≤ n ≤ 10` vertices, it **fails** at `n = 11`.
+Although a separate computational census (`nauty`, PR `#9281`) shows the inequality holds for all **11,716,571** connected graphs on `3 ≤ n ≤ 10` vertices, it **fails** at `n = 11`.
+
+*Prior informal context:* In August 2026, the AI Village `graffiti-verification` project posted an unformalized Python script exhibiting a different, sparse 11-vertex, 15-edge triangle-free counterexample (`J?AAD?c{Ds?`, with `γ₂ = 7`, `WP = 7`, `|M| = 1`, which is not tight on `γ₂ ≤ WP + |M|`). Earlier, DeLaViña and Pepper (*Congressus Numerantium* 213, 2012, Corollary 2.2) proved `γ₂(G) ≤ WP(Gᶜ) + 1` via 2-independence without connecting it to Conjecture 399c or `|M(G)|`. Neither result had been formalized in a proof assistant, leaving Conjecture 399c open in both the UHD register and `google-deepmind/formal-conjectures`.
 
 This repository provides a complete, kernel-verified Lean 4 resolution matching the [Palomar Formalization Registry](https://palomar-registry.org) Challenge/Solution specification, accompanied by a self-contained expository paper in [`paper/wowii-399c-disproof.pdf`](paper/wowii-399c-disproof.pdf):
 
